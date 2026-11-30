@@ -5,108 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Jarwiz · Keeping the board current</title>
-<link rel="stylesheet" href="study.css?v=live-comment">
+<style>
+  body { margin: 0; background: #161616; display: grid; place-items: center; min-height: 100vh; }
+  video { display: block; width: min(100%, 1280px); height: auto; aspect-ratio: 16 / 11; }
+</style>
 </head>
 <body>
-<main class="study" data-composition-id="board-upkeep" data-start="0" data-duration="8" data-width="1280" data-height="880">
-  <header class="study-header" data-layout-ignore>
-    <h1>Keeping the board current</h1>
-    <button type="button" id="replay">Reset</button>
-  </header>
-  <div class="study-source" data-layout-ignore>
-    <a id="hotel-source" href="https://www.daiwaroynet.jp/kyoto-ekimae/" draggable="true">daiwaroynet.jp/kyoto-ekimae</a>
-    <span>Drag this link onto the canvas or click to add it.</span>
-  </div>
-  <div class="viewport" id="viewport">
-    <div id="film">
-      <div class="scene-content">
-        <div class="browser">
-          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="app">
-            <div class="toolbar">
-              <span class="spark" aria-hidden="true">✦</span>
-              <span>Kyoto, in November</span>
-              <span class="dates">Late November</span>
-            </div>
-            <div class="canvas">
-              <div class="board" id="board" data-layout-allow-overflow>
-                <article class="native-card" id="trip-overview" style="--x:0px;--y:0px;--width:432px;--height:587px">
-                  <h2>Trip brief</h2>
-                  <img src="assets/board/overview.webp" alt="Trip brief">
-                </article>
-                <article class="native-card" id="trip-walk" style="--x:496px;--y:0px;--width:800px;--height:880px">
-                  <h2>Day 1 · Higashiyama</h2>
-                  <img src="assets/board/walk.webp" alt="Day 1 · Higashiyama">
-                </article>
-                <article class="native-card" id="trip-day2" style="--x:496px;--y:980px;--width:800px;--height:889px">
-                  <h2>Day 2 · Fushimi + food</h2>
-                  <div class="day-card">
-                    <aside id="update-review" aria-labelledby="review-title" inert>
-                      <div class="review-content">
-                        <div class="review-copy">
-                          <h3 id="review-title">Updated by Jarwiz</h3>
-                          <p>Drop bags at Kyoto Station lockers at 14:00. Pick them up after dinner.</p>
-                        </div>
-                        <div class="actions"><button type="button" id="keep">Keep</button><button type="button" id="discard">Discard</button></div>
-                      </div>
-                    </aside>
-                    <div class="day-table">
-                      <img id="original-day" src="assets/board/day2.webp" alt="Original Day 2 itinerary with Fushimi Inari, Nishiki Market, Teramachi, the Kamo River and dinner near Gion">
-                      <img id="revised-day" src="assets/board/day2-revised.webp" style="--revised-height:823px" alt="Revised Day 2 itinerary with luggage lockers at Kyoto Station before the river walk and bag pickup after dinner">
-                      <div class="row-marks" aria-hidden="true">
-                        <span style="top:455px;height:91px"></span>
-                        <span style="top:659px;height:112px"></span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-                <article class="native-card" id="trip-day3" style="--x:1360px;--y:0px;--width:800px;--height:889px">
-                  <h2>Day 3 · Arashiyama</h2>
-                  <img src="assets/board/day3.webp" alt="Day 3 · Arashiyama">
-                </article>
-                <article class="native-card" id="trip-day4" style="--x:1360px;--y:989px;--width:800px;--height:907px">
-                  <h2>Day 4 · Gardens + canal</h2>
-                  <img src="assets/board/day4.webp" alt="Day 4 · Gardens + canal">
-                </article>
-                <article class="native-card" id="trip-food" style="--x:2224px;--y:0px;--width:976px;--height:501px">
-                  <h2>Food worth a stop</h2>
-                  <img src="assets/board/food.webp" alt="Food worth a stop">
-                </article>
-                <article class="native-card" id="trip-budget" style="--x:0px;--y:687px;--width:432px;--height:445px">
-                  <h2>Daily budget</h2>
-                  <img src="assets/board/budget.webp" alt="Daily budget">
-                </article>
-                <article class="native-card" id="trip-transport" style="--x:2224px;--y:768px;--width:976px;--height:437px">
-                  <h2>Transport + rainy days</h2>
-                  <img src="assets/board/transport.webp" alt="Transport + rainy days">
-                </article>
-                <div class="hotel-area">
-                  <article id="hotel" class="hotel" inert>
-                    <img src="assets/hotel.webp" alt="Exterior of Daiwa Roynet Hotel Kyoto Ekimae">
-                    <div class="hotel-copy">
-                      <h2>Daiwa Roynet Hotel Kyoto Ekimae</h2>
-                      <p>Kyoto Station · Nov 24–25</p>
-                      <a href="https://www.daiwaroynet.jp/kyoto-ekimae/" target="_blank" rel="noopener noreferrer">daiwaroynet.jp <span aria-hidden="true">↗</span></a>
-                    </div>
-                    <div class="scan" aria-hidden="true" data-layout-ignore><i></i></div>
-                  </article>
-                  <button type="button" class="comment-pin" aria-label="Jarwiz’s comment" aria-expanded="false" aria-controls="comment" inert><img src="assets/board/comment-pin.webp" alt=""></button>
-                  <div id="comment" class="comment" aria-label="Jarwiz’s availability comment" inert>
-                    <iframe id="native-comment-frame" title="Jarwiz’s availability comment"></iframe>
-                  </div>
-                </div>
-              </div>
-              <div class="composer" aria-hidden="true"><span>Ask about this board</span><span>↑</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <p class="study-note" data-layout-ignore>Scratch study on the original Kyoto board. Hotel availability is simulated.</p>
-  <div id="announcement" role="status" class="visually-hidden"></div>
-</main>
-<script src="assets/gsap.min.js"></script>
-<script src="study.js?v=live-comment"></script>
+<video src="../../work/jarwiz-common-stage-v2/board-upkeep.mp4"
+  poster="../../work/jarwiz-common-stage-v2/board-upkeep-poster.webp"
+  width="1920" height="1320" muted loop playsinline
+  aria-label="Jarwiz flags a hotel date conflict in a comment and proposes a Day 2 itinerary update, ready to keep or discard.">
+  Jarwiz flags a hotel date conflict and proposes an itinerary update.
+</video>
+<script>
+  const video = document.querySelector('video');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPlayback() {
+    if (document.hidden || reducedMotion.matches) video.pause();
+    else video.play().catch(() => {});
+  }
+  reducedMotion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+  syncPlayback();
+</script>
 </body>
 </html>
