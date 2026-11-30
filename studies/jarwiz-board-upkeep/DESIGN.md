@@ -1,7 +1,7 @@
 # Keeping the Kyoto board current
 
-This scratch reuses the eight captured Jarwiz cards from the previous Kyoto itinerary vignette, including their canvas positions, headings, photography and table content. The new hotel preview and the travel dates are part of the simulated availability check.
+The scratch uses the existing Kyoto itinerary captures. Drag the hotel URL onto the board to place the preview where you drop it. Click or tap the URL to place it beside Day 2. The dotted sweep shows the simulated availability check.
 
-Begin with the original board in view, then follow the new hotel link into the space beside Day 2. Scan the link preview with a sweep of dotted light. Use the captured Jarwiz comment and pin at the hotel’s top-right corner, then wait for approval. On approval, dismiss the comment and show the revised native Day 2 table. The inline banner at the top of Day 2 summarizes the 14:00 luggage drop and evening pickup. Keep accepts the revision. Discard restores the original table.
+The comment is Jarwiz's production `NoticeCommentThread` mounted with its product styles and editor context. The scratch supplies the comment and reply fixtures. Approving closes the thread and reveals the revised Day 2 table. The inset banner describes the luggage change and offers Keep or Discard.
 
-Use one visitor pointer for the drag and preserve the other trip cards. The hotel remains unbooked. This is a standalone scratch for review.
+The source for the comment frame is in `scripts/jarwiz-board-upkeep/native-comment`. To rebuild it, copy that directory into the Jarwiz web app, build its `index.html` with Vite using a relative base, and copy the generated HTML and assets into `native/`. The HTML file sits alongside the `assets/` directory and references it as `./assets/`.

@@ -1,87 +1,84 @@
-const film = document.querySelector('#film');
 const viewport = document.querySelector('#viewport');
-const params = new URLSearchParams(location.search);
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const film = document.querySelector('#film');
+const canvas = document.querySelector('.canvas');
+const board = document.querySelector('#board');
+const source = document.querySelector('#hotel-source');
+const hotelArea = document.querySelector('.hotel-area');
 const hotel = document.querySelector('#hotel');
 const comment = document.querySelector('#comment');
-const approve = document.querySelector('#approve');
+const frame = document.querySelector('#native-comment-frame');
 const pin = document.querySelector('.comment-pin');
 const review = document.querySelector('#update-review');
 const originalDay = document.querySelector('#original-day');
 const revisedDay = document.querySelector('#revised-day');
 const announcement = document.querySelector('#announcement');
-const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+const resetButton = document.querySelector('#replay');
+const params = new URLSearchParams(location.search);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-const arrival = 3.25;
-const read = 8.1;
-const approval = 9.2;
-const changed = 10.88;
-const ready = 12.25;
-const fullDuration = 17;
-let verdict;
+const suggestedPosition = { x: -138, y: 1290 };
+const overview = { x: 119, y: 106, scale: .292, '--zoom': .292 };
+const focusScale = .53;
+const read = 3.4;
+const approval = 3.7;
+const changed = 5.24;
+const ready = 6;
+const fullDuration = 8;
+
+const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+let position = suggestedPosition;
 let playback;
-let dismissal;
+let reviewMotion;
+let commentMotion;
+let frameReady = false;
+let hasHotel = false;
 let commentClosed = false;
 let commentResolved = false;
-let commentMotion;
+let verdict;
+
+function messageComment(action) {
+  frame.contentWindow?.postMessage({ study: 'kyoto-comment', action }, location.origin);
+}
 
 function syncControls() {
   const time = timeline.time();
   const updated = time >= changed && verdict !== 'discard';
-  hotel.inert = time < arrival;
-  comment.inert = time < read || time >= approval || commentClosed;
-  pin.inert = time < read || time >= approval || commentResolved;
+  const canRead = time >= read && time < approval && !commentResolved;
+  hotel.inert = time < .12;
+  pin.inert = !canRead;
+  comment.inert = !canRead || commentClosed || !frameReady;
+  pin.setAttribute('aria-expanded', String(!comment.inert));
   review.inert = time < ready || Boolean(verdict);
   originalDay.setAttribute('aria-hidden', String(updated));
   revisedDay.setAttribute('aria-hidden', String(!updated));
 }
 
 timeline
-  .addLabel('drag', 1.35)
-  .fromTo('#drop-link', { opacity: 0, x: -64, y: -27 }, { opacity: 1, x: 0, y: 0, duration: .42 }, 'drag')
-  .fromTo('#pointer', { opacity: 0, x: 177, y: 126 }, { opacity: 1, x: 241, y: 153, duration: .42 }, 'drag')
-  .to('#drop-link', { x: 56, y: 348, duration: 1.27, ease: 'power2.inOut' }, 1.91)
-  .to('#pointer', { x: 297, y: 501, duration: 1.27, ease: 'power2.inOut' }, 1.91)
-  .to('#drop-link', { opacity: 0, scale: .96, duration: .22 }, 3.16)
-  .to('#pointer', { opacity: 0, duration: .27 }, arrival)
-  .fromTo('#hotel', { opacity: 0, y: 14, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'power3.out' }, arrival)
-  .addLabel('check', 3.85)
-  .to('#board', { x: 250, y: -321, scale: .53, '--zoom': .53, duration: 1.6, ease: 'sine.inOut' }, 'check')
-  .to('.scan', { opacity: .78, duration: .3 }, 'check')
-  .fromTo('.scan i', { x: -460 }, { x: 460, duration: 1.28, ease: 'sine.inOut', repeat: 1 }, 'check')
-  .to('.scan', { opacity: 0, duration: .34 }, 6.4)
-  .fromTo('.comment-pin', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.25)' }, 6.9)
-  .fromTo('#comment', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .43 }, 7.15)
-  .addLabel('approve', approval)
-  .to('#comment', { opacity: 0, y: 9, duration: .28, ease: 'sine.inOut' }, 'approve')
-  .to('.comment-pin', { opacity: .66, duration: .28 }, 'approve')
-  .to('#board', { y: -346, duration: .65, ease: 'sine.inOut' }, 'approve+=.18')
-  .addLabel('revise', 10.32)
-  .to('#original-day', { opacity: 0, duration: .38, ease: 'sine.inOut' }, 'revise')
-  .to('#revised-day', { opacity: 1, duration: .42, ease: 'sine.inOut' }, 'revise+=.09')
-  .fromTo('.row-marks span', { opacity: 0, scaleX: .99 }, { opacity: 1, scaleX: 1, duration: .37, stagger: .1 }, 'revise+=.42')
-  .fromTo('.day-table', { '--table-height': '889px' }, { '--table-height': '823px', duration: .42 }, 'revise+=.09')
-  .fromTo('#update-review', { opacity: 0, '--review-space': '0px' }, { opacity: 1, '--review-space': '110px', duration: .43, ease: 'power3.out' }, 11.68)
-  .to('.row-marks span', { opacity: .38, duration: 1.5, ease: 'sine.inOut' }, 15.5);
+  .fromTo(hotel, { opacity: 0, y: 8, scale: .99 }, { opacity: 1, y: 0, scale: 1, duration: .36 }, .1)
+  .fromTo(board, overview, {
+    x: () => 184 - position.x * focusScale,
+    y: () => 396 - position.y * focusScale,
+    scale: focusScale,
+    '--zoom': focusScale,
+    duration: 1.45,
+    ease: 'sine.inOut',
+  }, .62)
+  .to('.scan', { opacity: .78, duration: .25 }, .46)
+  .fromTo('.scan i', { x: -460 }, { x: 460, duration: 1.05, ease: 'sine.inOut', repeat: 1 }, .47)
+  .to('.scan', { opacity: 0, duration: .25 }, 2.46)
+  .fromTo(pin, { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: .25 }, 2.8)
+  .fromTo(comment, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .34 }, 3)
+  .to(comment, { opacity: 0, y: 7, duration: .22, ease: 'sine.inOut' }, approval)
+  .to(pin, { opacity: 0, duration: .22 }, approval)
+  .to(board, { x: 250, y: -346, duration: .82, ease: 'sine.inOut' }, approval + .18)
+  .to(originalDay, { opacity: 0, duration: .32 }, 4.84)
+  .to(revisedDay, { opacity: 1, duration: .34 }, 4.91)
+  .fromTo('.day-table', { '--table-height': '889px' }, { '--table-height': '823px', duration: .34 }, 4.91)
+  .fromTo('.row-marks span', { opacity: 0 }, { opacity: 1, duration: .28, stagger: .09 }, 5.23)
+  .fromTo(review, { opacity: 0, '--review-space': '0px' }, { opacity: 1, '--review-space': '120px', duration: .4 }, 5.55)
+  .to('.row-marks span', { opacity: .38, duration: 1.2, ease: 'sine.inOut' }, fullDuration - 1.2);
 timeline.eventCallback('onUpdate', syncControls);
 window.__timelines = { 'board-upkeep': timeline };
-
-function stop() {
-  playback?.kill();
-  dismissal?.kill();
-  commentMotion?.kill();
-  timeline.pause();
-}
-function reset(time) {
-  stop();
-  verdict = undefined;
-  commentClosed = false;
-  commentResolved = false;
-  announcement.textContent = '';
-  timeline.seek(time, false);
-  syncControls();
-}
-window.scrubStudy = reset;
 
 const capture = params.has('capture') || Boolean(window.__HYPERFRAMES_RUNTIME__);
 if (capture) document.body.dataset.capture = '';
@@ -91,55 +88,160 @@ function fit() {
 new ResizeObserver(fit).observe(viewport);
 fit();
 
-function start() {
-  reset(0);
-  if (reducedMotion.matches) reset(read);
-  else playback = timeline.tweenTo(read, { ease: 'none', onComplete: syncControls });
+function stop() {
+  playback?.kill();
+  reviewMotion?.revert();
+  commentMotion?.kill();
+  timeline.pause();
 }
-approve.addEventListener('click', () => {
-  reset(approval);
-  if (reducedMotion.matches) reset(fullDuration);
-  else playback = timeline.tweenTo(fullDuration, { ease: 'none' });
-});
-function resolveUpdate(answer) {
+
+function placeHotel(nextPosition) {
+  position = nextPosition;
+  hotelArea.style.left = `${position.x}px`;
+  hotelArea.style.top = `${position.y}px`;
+}
+
+function setSourceUsed(used) {
+  hasHotel = used;
+  source.draggable = !used;
+  source.setAttribute('aria-disabled', String(used));
+}
+
+function reset(time = 0) {
   stop();
+  const hadHotel = hasHotel;
+  timeline.seek(0, false);
+  gsap.set(board, overview);
+  gsap.set([hotel, comment, pin], { opacity: 0 });
+  placeHotel(suggestedPosition);
+  setSourceUsed(time > 0);
+  canvas.classList.remove('can-drop');
+  verdict = undefined;
+  commentClosed = false;
+  commentResolved = false;
+  announcement.textContent = '';
+  if (hadHotel && time === 0) {
+    frameReady = false;
+    frame.src = 'native/index.html';
+  }
+  timeline.invalidate().seek(time, false);
+  syncControls();
+}
+
+function playTo(time, onComplete) {
+  if (reducedMotion.matches) {
+    timeline.seek(time, false);
+    onComplete?.();
+  } else {
+    playback = timeline.tweenTo(time, { ease: 'none', onComplete });
+  }
+}
+
+function addHotel(nextPosition = suggestedPosition) {
+  if (hasHotel) return;
+  placeHotel(nextPosition);
+  setSourceUsed(true);
+  announcement.textContent = 'Hotel link added. Jarwiz is checking availability.';
+  timeline.invalidate();
+  playTo(read, () => {
+    syncControls();
+    announcement.textContent = 'Jarwiz left an availability comment on the hotel card.';
+  });
+}
+
+function resolveUpdate(answer) {
+  if (review.inert) return;
+  playback?.kill();
   verdict = answer;
   syncControls();
   announcement.textContent = answer === 'keep' ? 'Day 2 changes kept.' : 'Day 2 restored to the previous itinerary.';
-  const duration = reducedMotion.matches ? 0 : .28;
-  dismissal = gsap.timeline({ defaults: { duration, ease: 'power2.out' } })
+  const duration = reducedMotion.matches ? 0 : .26;
+  reviewMotion = gsap.timeline({ defaults: { duration, ease: 'power2.out' } })
     .to(review, { opacity: 0, '--review-space': '0px' }, 0)
     .to('.row-marks span', { opacity: 0 }, 0);
   if (answer === 'discard') {
-    dismissal.to(revisedDay, { opacity: 0 }, 0)
+    reviewMotion.to(revisedDay, { opacity: 0 }, 0)
       .to(originalDay, { opacity: 1 }, 0)
       .to('.day-table', { '--table-height': '889px' }, 0);
   }
 }
+
 function toggleComment(closed, resolved = false) {
   commentClosed = closed;
   commentResolved = resolved;
   syncControls();
+  if (!closed) messageComment('open');
   commentMotion?.kill();
-  const duration = reducedMotion.matches ? 0 : .2;
+  const duration = reducedMotion.matches ? 0 : .18;
   commentMotion = gsap.timeline({ defaults: { duration } })
     .to(comment, { opacity: closed ? 0 : 1, y: closed ? 8 : 0 }, 0)
     .to(pin, { opacity: resolved ? 0 : 1 }, 0);
 }
-pin.addEventListener('click', () => toggleComment(!commentClosed));
-document.querySelector('#close-comment').addEventListener('click', () => {
-  toggleComment(true);
-  pin.focus();
+
+window.addEventListener('message', event => {
+  if (event.origin !== location.origin || event.source !== frame.contentWindow || event.data?.study !== 'kyoto-comment') return;
+  if (event.data.action === 'ready') {
+    frameReady = true;
+    syncControls();
+    return;
+  }
+  if (comment.inert) return;
+  if (event.data.action === 'approve') {
+    timeline.seek(approval, false);
+    playTo(fullDuration, syncControls);
+  } else if (event.data.action === 'close') {
+    toggleComment(true);
+    pin.focus({ preventScroll: true });
+  } else if (event.data.action === 'resolve') {
+    toggleComment(true, true);
+  }
 });
-document.querySelector('#resolve-comment').addEventListener('click', () => toggleComment(true, true));
+frame.src = 'native/index.html';
+
+source.addEventListener('dragstart', event => {
+  if (hasHotel) {
+    event.preventDefault();
+    return;
+  }
+  event.dataTransfer.setData('text/uri-list', source.href);
+  event.dataTransfer.setData('text/plain', source.href);
+  event.dataTransfer.effectAllowed = 'copy';
+});
+source.addEventListener('dragend', () => canvas.classList.remove('can-drop'));
+source.addEventListener('click', event => {
+  event.preventDefault();
+  addHotel();
+});
+canvas.addEventListener('dragover', event => {
+  if (hasHotel || !event.dataTransfer.types.some(type => type === 'text/uri-list' || type === 'text/plain')) return;
+  event.preventDefault();
+  event.dataTransfer.dropEffect = 'copy';
+  canvas.classList.add('can-drop');
+});
+canvas.addEventListener('dragleave', event => {
+  if (!canvas.contains(event.relatedTarget)) canvas.classList.remove('can-drop');
+});
+canvas.addEventListener('drop', event => {
+  event.preventDefault();
+  canvas.classList.remove('can-drop');
+  if (hasHotel) return;
+  const uri = event.dataTransfer.getData('text/uri-list').split(/\r?\n/).find(line => line && !line.startsWith('#'));
+  const dropped = (uri ?? event.dataTransfer.getData('text/plain')).trim();
+  if (dropped.replace(/\/$/, '') !== source.href.replace(/\/$/, '')) return;
+  const bounds = board.getBoundingClientRect();
+  const scale = bounds.width / board.offsetWidth;
+  addHotel({
+    x: (event.clientX - bounds.left) / scale,
+    y: (event.clientY - bounds.top) / scale,
+  });
+});
+pin.addEventListener('click', () => toggleComment(!commentClosed));
 document.querySelector('#keep').addEventListener('click', () => resolveUpdate('keep'));
 document.querySelector('#discard').addEventListener('click', () => resolveUpdate('discard'));
-document.querySelector('#replay').addEventListener('click', start);
-syncControls();
-
-if (params.has('t')) {
-  const time = Number(params.get('t'));
-  reset(Number.isFinite(time) ? Math.max(0, Math.min(fullDuration, time)) : 0);
-} else if (!capture) {
-  Promise.allSettled([document.fonts.ready, ...[...film.querySelectorAll('img')].map(image => image.decode())]).then(start);
-}
+resetButton.addEventListener('click', () => {
+  reset();
+  source.focus({ preventScroll: true });
+});
+window.scrubStudy = reset;
+const initialTime = Number(params.get('t'));
+reset(Number.isFinite(initialTime) ? Math.max(0, Math.min(fullDuration, initialTime)) : 0);
