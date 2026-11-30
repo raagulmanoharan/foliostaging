@@ -32,15 +32,14 @@ timeline
   .to('#pointer', { opacity: 0, duration: .34 }, 3.12)
   .fromTo('#hotel', { opacity: 0, y: 11, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'power3.out' }, arrivalTime)
   .addLabel('check', 3.65)
-  .to('#board', { scale: 1.085, x: -15, duration: 1.2, ease: 'sine.inOut' }, 'check')
+  .to('#board', { scale: 1.06, x: 1, duration: 1.2, ease: 'sine.inOut' }, 'check')
   .to('.scan', { opacity: .85, duration: .28 }, 'check')
   .fromTo('.scan i', { x: -340 }, { x: 340, duration: 1.25, ease: 'sine.inOut', repeat: 1 }, 'check')
   .to('.scan', { opacity: 0, duration: .34 }, 6.15)
   .addLabel('question', 6.65)
   .fromTo('#comment', { opacity: 0, y: -7 }, { opacity: 1, y: 0, duration: .46, ease: 'power3.out' }, 'question')
   .fromTo('.comment-pin', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .31, ease: 'back.out(1.35)' }, 6.58)
-  .to('.saved', { opacity: .3, duration: .35 }, 'question')
-  .fromTo('#pointer', { opacity: 0, x: 948, y: 581 }, { opacity: 1, x: 815, y: 439, duration: .7, ease: 'power2.inOut', immediateRender: false }, 9.95)
+  .fromTo('#pointer', { opacity: 0, x: 948, y: 581 }, { opacity: 1, x: 812, y: 429, duration: .7, ease: 'power2.inOut', immediateRender: false }, 9.95)
   .addLabel('confirm', confirmTime)
   .to('#pointer', { scale: .85, duration: .08, yoyo: true, repeat: 1 }, 'confirm')
   .to('#approve', { opacity: 0, y: -3, duration: .24 }, 'confirm+=.08')
@@ -60,10 +59,11 @@ window.scrubStudy = time => {
 };
 
 function fit() {
-  const scale = params.has('capture') ? 1 : viewport.clientWidth / 1280;
+  const scale = capture ? 1 : viewport.clientWidth / 1280;
   film.style.transform = `scale(${scale})`;
 }
-if (params.has('capture')) document.body.dataset.capture = '';
+const capture = params.has('capture') || Boolean(window.__HYPERFRAMES_RUNTIME__);
+if (capture) document.body.dataset.capture = '';
 new ResizeObserver(fit).observe(viewport);
 fit();
 
@@ -82,7 +82,7 @@ syncControls();
 if (params.has('t')) {
   const time = Number(params.get('t'));
   window.scrubStudy(Number.isFinite(time) ? Math.max(0, Math.min(16.5, time)) : 0);
-} else if (!params.has('capture')) {
+} else if (!capture) {
   const images = [...film.querySelectorAll('img')];
   Promise.allSettled([document.fonts.ready, ...images.map(image => image.decode())]).then(() => {
     if (reducedMotion.matches) window.scrubStudy(promptTime);
