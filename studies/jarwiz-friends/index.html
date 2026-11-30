@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jarwiz · Building together</title>
+<style>
+  body { margin: 0; background: #161616; display: grid; place-items: center; min-height: 100vh; }
+  video { display: block; width: min(100%, 1280px); height: auto; aspect-ratio: 16 / 11; }
+</style>
+</head>
+<body>
+<video src="../../work/jarwiz-common-stage-v2/friends.mp4?v=print-studio"
+  poster="../../work/jarwiz-common-stage-v2/friends-poster.webp?v=print-studio"
+  width="1920" height="1320" muted loop playsinline
+  aria-label="On a shared Jarwiz board, Leo updates the plan for walk-ins, Nina adds a note about drying prints, and Maya moves it beside the other notes. The scene closes with &ldquo;Building together is human.&rdquo;">
+  Building together is human.
+</video>
+<script>
+  const video = document.querySelector('video');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPlayback() {
+    if (document.hidden || reducedMotion.matches) video.pause();
+    else video.play().catch(() => {});
+  }
+  reducedMotion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+  syncPlayback();
+</script>
+</body>
+</html>
