@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jarwiz · Build once, use it again</title>
+<style>
+  body { margin: 0; background: #161616; display: grid; place-items: center; min-height: 100vh; }
+  video { display: block; width: min(100%, 1280px); height: auto; aspect-ratio: 16 / 11; }
+</style>
+</head>
+<body>
+<video src="../../work/jarwiz-common-stage-v2/workshop-app.mp4"
+  poster="../../work/jarwiz-common-stage-v2/workshop-app-poster.webp"
+  width="1920" height="1320" muted loop playsinline
+  aria-label="Jarwiz builds a break-even calculator for a ceramics workshop. The calculator is saved as an applet and added to a printmaking board, where a new ticket price brings the target down to ten seats.">
+  A workshop calculator, built once and reused on a second Jarwiz board.
+</video>
+<script>
+  const video = document.querySelector('video');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  function syncPlayback() {
+    if (document.hidden || reducedMotion.matches) video.pause();
+    else video.play().catch(() => {});
+  }
+  reducedMotion.addEventListener('change', syncPlayback);
+  document.addEventListener('visibilitychange', syncPlayback);
+  syncPlayback();
+</script>
+</body>
+</html>
