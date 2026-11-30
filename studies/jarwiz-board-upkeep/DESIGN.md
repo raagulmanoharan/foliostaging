@@ -1,7 +1,7 @@
 # Keeping the Kyoto board current
 
-A separate scratch study using Jarwiz’s dark dotted canvas, graphite cards, Inter, and the case study’s pearl backdrop. The trip remains visible around Day 2 to show where the new information lands. The hotel check is simulated. Travel details and the hotel listing are illustrative content.
+This scratch reuses the eight captured Jarwiz cards from the previous Kyoto itinerary vignette, including their canvas positions, headings, photography and table content. The new hotel preview and the travel dates are part of the simulated availability check.
 
-Start with the full board. A visitor drops the hotel link, a sweep of luminous dots passes over its preview, and Jarwiz attaches a comment about the trip’s dates. Hold on the question long enough to read it. After the visitor approves, the two affected rows in Day 2 change and the rest of the itinerary stays in place. The replacement stay remains unbooked.
+Begin with the original board in view, then follow the new hotel link into the space beside Day 2. Scan the link preview with a sweep of dotted light. Anchor the availability comment to the hotel’s top-right corner and wait for approval. On approval, dismiss the comment and show the revised native Day 2 table. The review card above it summarizes the 14:00 luggage drop and evening pickup. Keep accepts the revision. Discard restores the original table.
 
-Use a single visitor pointer for the drag and approval, a restrained board zoom, and a quiet emphasis on the changed rows. Keep the planning cards and case study untouched.
+Use one visitor pointer for the drag and preserve the other trip cards. The hotel remains unbooked. This is a standalone scratch for review.

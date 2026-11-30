@@ -1,0 +1,98 @@
+{
+  "cards": [
+    {
+      "key": "overview",
+      "title": "Trip brief",
+      "x": 0,
+      "y": 0,
+      "width": 432,
+      "height": 587
+    },
+    {
+      "key": "walk",
+      "title": "Day 1 · Higashiyama",
+      "x": 496,
+      "y": 0,
+      "width": 800,
+      "height": 880
+    },
+    {
+      "key": "day2",
+      "title": "Day 2 · Fushimi + food",
+      "x": 496,
+      "y": 980,
+      "width": 800,
+      "height": 889
+    },
+    {
+      "key": "day3",
+      "title": "Day 3 · Arashiyama",
+      "x": 1360,
+      "y": 0,
+      "width": 800,
+      "height": 889
+    },
+    {
+      "key": "day4",
+      "title": "Day 4 · Gardens + canal",
+      "x": 1360,
+      "y": 989,
+      "width": 800,
+      "height": 907
+    },
+    {
+      "key": "food",
+      "title": "Food worth a stop",
+      "x": 2224,
+      "y": 0,
+      "width": 976,
+      "height": 501
+    },
+    {
+      "key": "budget",
+      "title": "Daily budget",
+      "x": 0,
+      "y": 687,
+      "width": 432,
+      "height": 445
+    },
+    {
+      "key": "transport",
+      "title": "Transport + rainy days",
+      "x": 2224,
+      "y": 768,
+      "width": 976,
+      "height": 437
+    }
+  ],
+  "revised": {
+    "width": 800,
+    "height": 823,
+    "marks": [
+      {
+        "y": 46,
+        "height": 139
+      },
+      {
+        "y": 185,
+        "height": 113
+      },
+      {
+        "y": 298,
+        "height": 157
+      },
+      {
+        "y": 455,
+        "height": 91
+      },
+      {
+        "y": 546,
+        "height": 113
+      },
+      {
+        "y": 659,
+        "height": 112
+      }
+    ]
+  }
+}

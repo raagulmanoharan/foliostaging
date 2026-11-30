@@ -2,90 +2,116 @@ const film = document.querySelector('#film');
 const viewport = document.querySelector('#viewport');
 const params = new URLSearchParams(location.search);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const approve = document.querySelector('#approve');
 const hotel = document.querySelector('#hotel');
 const comment = document.querySelector('#comment');
-const beforeRows = [...document.querySelectorAll('.row-copy .before')];
-const afterRows = [...document.querySelectorAll('.row-copy .after')];
+const approve = document.querySelector('#approve');
+const review = document.querySelector('#update-review');
+const originalDay = document.querySelector('#original-day');
+const revisedDay = document.querySelector('#revised-day');
+const announcement = document.querySelector('#announcement');
 const timeline = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
-const promptTime = 7.65;
-const confirmTime = 10.9;
-const arrivalTime = 3.1;
-const changedTime = 12.3;
+
+const arrival = 3.25;
+const read = 8.1;
+const approval = 9.2;
+const changed = 10.88;
+const ready = 12.25;
+const fullDuration = 17;
+let verdict;
+let playback;
+let dismissal;
 
 function syncControls() {
   const time = timeline.time();
-  hotel.inert = time < arrivalTime;
-  comment.inert = time < promptTime;
-  approve.disabled = time >= confirmTime;
-  beforeRows.forEach(row => row.setAttribute('aria-hidden', String(time >= changedTime)));
-  afterRows.forEach(row => row.setAttribute('aria-hidden', String(time < changedTime)));
+  const updated = time >= changed && verdict !== 'discard';
+  hotel.inert = time < arrival;
+  comment.inert = time < read || time >= approval;
+  review.inert = time < ready || Boolean(verdict);
+  originalDay.setAttribute('aria-hidden', String(updated));
+  revisedDay.setAttribute('aria-hidden', String(!updated));
 }
 
 timeline
   .addLabel('drag', 1.35)
-  .fromTo('#drop-link', { opacity: 0, x: 48, y: -15 }, { opacity: 1, x: 0, y: 0, duration: .4 }, 'drag')
-  .fromTo('#pointer', { opacity: 0, x: 1095, y: 49 }, { opacity: 1, x: 1058, y: 85, duration: .4 }, 'drag')
-  .to('#drop-link', { x: -80, y: 124, duration: 1.18, ease: 'power2.inOut' }, 1.84)
-  .to('#pointer', { x: 978, y: 209, duration: 1.18, ease: 'power2.inOut' }, 1.84)
-  .to('#drop-link', { opacity: 0, scale: .94, duration: .23 }, 2.99)
-  .to('#pointer', { opacity: 0, duration: .34 }, 3.12)
-  .fromTo('#hotel', { opacity: 0, y: 11, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .55, ease: 'power3.out' }, arrivalTime)
-  .addLabel('check', 3.65)
-  .to('#board', { scale: 1.06, x: 1, duration: 1.2, ease: 'sine.inOut' }, 'check')
-  .to('.scan', { opacity: .85, duration: .28 }, 'check')
-  .fromTo('.scan i', { x: -340 }, { x: 340, duration: 1.25, ease: 'sine.inOut', repeat: 1 }, 'check')
-  .to('.scan', { opacity: 0, duration: .34 }, 6.15)
-  .addLabel('question', 6.65)
-  .fromTo('#comment', { opacity: 0, y: -7 }, { opacity: 1, y: 0, duration: .46, ease: 'power3.out' }, 'question')
-  .fromTo('.comment-pin', { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .31, ease: 'back.out(1.35)' }, 6.58)
-  .fromTo('#pointer', { opacity: 0, x: 948, y: 581 }, { opacity: 1, x: 812, y: 429, duration: .7, ease: 'power2.inOut', immediateRender: false }, 9.95)
-  .addLabel('confirm', confirmTime)
-  .to('#pointer', { scale: .85, duration: .08, yoyo: true, repeat: 1 }, 'confirm')
-  .to('#approve', { opacity: 0, y: -3, duration: .24 }, 'confirm+=.08')
-  .to('#pointer', { opacity: 0, duration: .28 }, 'confirm+=.18')
-  .addLabel('revise', 11.48)
-  .to('.affected', { backgroundColor: '#252638', duration: .45, stagger: .12 }, 'revise')
-  .to('.row-copy .before', { opacity: 0, y: -5, duration: .32, stagger: .13 }, 'revise+=.25')
-  .fromTo('.row-copy .after', { opacity: 0, y: 5 }, { opacity: 1, y: 0, duration: .46, stagger: .13, ease: 'power3.out' }, 'revise+=.62')
-  .to('#applied', { opacity: 1, duration: .36 }, 12.75)
-  .to('#board', { scale: 1, x: 0, duration: 1.25, ease: 'sine.inOut' }, 14.2)
-  .to('.affected', { backgroundColor: '#111214', duration: 1.25, stagger: .1, ease: 'sine.inOut' }, 14.9);
+  .fromTo('#drop-link', { opacity: 0, x: -64, y: -27 }, { opacity: 1, x: 0, y: 0, duration: .42 }, 'drag')
+  .fromTo('#pointer', { opacity: 0, x: 177, y: 126 }, { opacity: 1, x: 241, y: 153, duration: .42 }, 'drag')
+  .to('#drop-link', { x: 56, y: 348, duration: 1.27, ease: 'power2.inOut' }, 1.91)
+  .to('#pointer', { x: 297, y: 501, duration: 1.27, ease: 'power2.inOut' }, 1.91)
+  .to('#drop-link', { opacity: 0, scale: .96, duration: .22 }, 3.16)
+  .to('#pointer', { opacity: 0, duration: .27 }, arrival)
+  .fromTo('#hotel', { opacity: 0, y: 14, scale: .98 }, { opacity: 1, y: 0, scale: 1, duration: .5, ease: 'power3.out' }, arrival)
+  .addLabel('check', 3.85)
+  .to('#board', { x: 250, y: -321, scale: .53, '--zoom': .53, duration: 1.6, ease: 'sine.inOut' }, 'check')
+  .to('.scan', { opacity: .78, duration: .3 }, 'check')
+  .fromTo('.scan i', { x: -460 }, { x: 460, duration: 1.28, ease: 'sine.inOut', repeat: 1 }, 'check')
+  .to('.scan', { opacity: 0, duration: .34 }, 6.4)
+  .fromTo('.comment-pin', { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: .34, ease: 'back.out(1.25)' }, 6.9)
+  .fromTo('#comment', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .43 }, 7.15)
+  .addLabel('approve', approval)
+  .to('#comment', { opacity: 0, y: 9, duration: .28, ease: 'sine.inOut' }, 'approve')
+  .to('.comment-pin', { opacity: .66, duration: .28 }, 'approve')
+  .addLabel('revise', 10.32)
+  .to('#original-day', { opacity: 0, duration: .38, ease: 'sine.inOut' }, 'revise')
+  .to('#revised-day', { opacity: 1, duration: .42, ease: 'sine.inOut' }, 'revise+=.09')
+  .fromTo('.row-marks span', { opacity: 0, scaleX: .99 }, { opacity: 1, scaleX: 1, duration: .37, stagger: .1 }, 'revise+=.42')
+  .fromTo('#update-review', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .43, ease: 'power3.out' }, 11.68)
+  .to('.row-marks span', { opacity: .38, duration: 1.5, ease: 'sine.inOut' }, 15.5);
 timeline.eventCallback('onUpdate', syncControls);
 window.__timelines = { 'board-upkeep': timeline };
-window.scrubStudy = time => {
-  timeline.pause().seek(time);
-  syncControls();
-};
 
-function fit() {
-  const scale = capture ? 1 : viewport.clientWidth / 1280;
-  film.style.transform = `scale(${scale})`;
+function stop() {
+  playback?.kill();
+  dismissal?.kill();
+  timeline.pause();
 }
+function reset(time) {
+  stop();
+  verdict = undefined;
+  announcement.textContent = '';
+  timeline.seek(time, false);
+  syncControls();
+}
+window.scrubStudy = reset;
+
 const capture = params.has('capture') || Boolean(window.__HYPERFRAMES_RUNTIME__);
 if (capture) document.body.dataset.capture = '';
+function fit() {
+  film.style.transform = `scale(${capture ? 1 : viewport.clientWidth / 1280})`;
+}
 new ResizeObserver(fit).observe(viewport);
 fit();
 
+function start() {
+  reset(0);
+  if (reducedMotion.matches) reset(read);
+  else playback = timeline.tweenTo(read, { ease: 'none', onComplete: syncControls });
+}
 approve.addEventListener('click', () => {
-  film.classList.add('manual');
-  if (reducedMotion.matches) window.scrubStudy(16.5);
-  else timeline.play('confirm');
+  reset(approval);
+  if (reducedMotion.matches) reset(fullDuration);
+  else playback = timeline.tweenTo(fullDuration, { ease: 'none' });
 });
-document.querySelector('#replay').addEventListener('click', () => {
-  film.classList.remove('manual');
-  if (reducedMotion.matches) window.scrubStudy(promptTime);
-  else timeline.restart();
-});
-
+function resolveUpdate(answer) {
+  stop();
+  verdict = answer;
+  syncControls();
+  announcement.textContent = answer === 'keep' ? 'Day 2 changes kept.' : 'Day 2 restored to the previous itinerary.';
+  const duration = reducedMotion.matches ? 0 : .28;
+  dismissal = gsap.timeline({ defaults: { duration, ease: 'power2.out' } })
+    .to(review, { opacity: 0, y: 7 }, 0)
+    .to('.row-marks span', { opacity: 0 }, 0);
+  if (answer === 'discard') {
+    dismissal.to(revisedDay, { opacity: 0 }, 0).to(originalDay, { opacity: 1 }, 0);
+  }
+}
+document.querySelector('#keep').addEventListener('click', () => resolveUpdate('keep'));
+document.querySelector('#discard').addEventListener('click', () => resolveUpdate('discard'));
+document.querySelector('#replay').addEventListener('click', start);
 syncControls();
+
 if (params.has('t')) {
   const time = Number(params.get('t'));
-  window.scrubStudy(Number.isFinite(time) ? Math.max(0, Math.min(16.5, time)) : 0);
+  reset(Number.isFinite(time) ? Math.max(0, Math.min(fullDuration, time)) : 0);
 } else if (!capture) {
-  const images = [...film.querySelectorAll('img')];
-  Promise.allSettled([document.fonts.ready, ...images.map(image => image.decode())]).then(() => {
-    if (reducedMotion.matches) window.scrubStudy(promptTime);
-    else timeline.play(0);
-  });
+  Promise.allSettled([document.fonts.ready, ...[...film.querySelectorAll('img')].map(image => image.decode())]).then(start);
 }
