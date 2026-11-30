@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Jarwiz · Keeping the board current</title>
+<link rel="stylesheet" href="study.css">
+<script src="assets/gsap.min.js" defer></script>
+<script src="study.js" defer></script>
+</head>
+<body>
+<main class="study" data-composition-id="board-upkeep" data-start="0" data-duration="16.5" data-width="1280" data-height="880">
+  <header class="study-header">
+    <h1>Keeping the board current</h1>
+    <button type="button" id="replay">Replay</button>
+  </header>
+  <div class="viewport" id="viewport">
+    <div id="film">
+      <div class="scene-content">
+        <div class="browser">
+          <div class="chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="app">
+            <div class="toolbar">
+              <span class="spark" aria-hidden="true">✦</span>
+              <span>Kyoto trip</span>
+              <span class="dates">Nov 14–17</span>
+            </div>
+            <div class="canvas">
+              <div class="board" id="board">
+                <section class="column left">
+                  <article class="card trip">
+                    <h2>Trip brief</h2>
+                    <p>Four autumn days in Kyoto</p>
+                    <ul><li>Nov 14–17 · 2 travellers</li><li>One main area per day</li><li>Walk and take local trains</li></ul>
+                  </article>
+                  <article class="card photo">
+                    <img src="assets/sannenzaka.webp" alt="Higashiyama street in Kyoto">
+                    <div><h2>Day 1 · Higashiyama</h2><p>Kiyomizu-dera, Sannenzaka, tea in Gion.</p></div>
+                  </article>
+                  <article class="card transport">
+                    <h2>Getting around</h2>
+                    <ul><li>Keihan line for Fushimi</li><li>Walk between Nishiki and Gion</li><li>Keep an IC card topped up</li></ul>
+                  </article>
+                </section>
+                <section class="column middle">
+                  <article class="card itinerary">
+                    <div class="day-heading"><h2>Day 2 · Fushimi &amp; Gion</h2><span>Nov 15</span></div>
+                    <div class="day-photos"><img src="assets/inari.webp" alt="Fushimi Inari shrine"><img src="assets/nishiki.webp" alt="Nishiki Market"></div>
+                    <div class="rows">
+                      <div class="row"><time>07:30</time><div><strong>Fushimi Inari</strong><small>Keihan train, then the lower shrine loop</small></div></div>
+                      <div class="row"><time>12:00</time><div><strong>Nishiki Market</strong><small>Lunch and a walk through Teramachi</small></div></div>
+                      <div class="row affected">
+                        <time>15:00</time>
+                        <div class="row-copy">
+                          <div class="before"><strong>Hotel check-in</strong><small>Daiwa Roynet Hotel Kyoto Ekimae</small></div>
+                          <div class="after"><strong>Store bags at Kyoto Station</strong><small>Use the station lockers before Gion</small></div>
+                        </div>
+                      </div>
+                      <div class="row"><time>17:30</time><div><strong>Evening in Gion</strong><small>Walk by Shirakawa before dinner</small></div></div>
+                      <div class="row affected">
+                        <time>19:30</time>
+                        <div class="row-copy">
+                          <div class="before"><strong>Back to the hotel</strong><small>Return after dinner</small></div>
+                          <div class="after"><strong>Pick up bags and check in</strong><small>Kyoto Station area · hotel to book</small></div>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                  <article class="card note"><h2>Food to try</h2><p>Nishiki pickles · matcha parfaits · yudofu</p></article>
+                </section>
+                <section class="column right">
+                  <article id="hotel" class="card hotel" inert>
+                    <img src="assets/hotel.webp" alt="Daiwa Roynet Hotel Kyoto Ekimae exterior">
+                    <div class="hotel-copy">
+                      <h2>Daiwa Roynet Hotel Kyoto Ekimae</h2>
+                      <p>Kyoto Station · Nov 15–16</p>
+                      <a href="https://www.daiwaroynet.jp/kyoto-ekimae/" target="_blank" rel="noopener noreferrer">daiwaroynet.jp <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="scan" aria-hidden="true"><i></i></div>
+                  </article>
+                  <div class="under-hotel">
+                    <article class="card photo saved">
+                      <img src="assets/tenryuji.webp" alt="Tenryū-ji garden">
+                      <div><h2>Day 3 · Arashiyama</h2><p>Tenryū-ji, the bamboo grove and a riverside lunch.</p></div>
+                    </article>
+                    <article id="comment" class="comment" aria-labelledby="comment-title" inert>
+                      <span class="comment-pin" aria-hidden="true">✦</span>
+                      <div class="comment-header"><span id="comment-title">Jarwiz</span><time>Now</time></div>
+                      <p>There are no rooms here for <strong>Nov 15–16</strong>. Want me to update Day 2 to use Kyoto Station lockers while you find another stay?</p>
+                      <button type="button" id="approve">Yes, update Day 2</button>
+                      <span id="applied" role="status">Day 2 updated</span>
+                    </article>
+                  </div>
+                </section>
+              </div>
+              <div class="composer" aria-hidden="true"><span>Ask about this board</span><span>↑</span></div>
+              <div id="drop-link" aria-hidden="true"><span>↗</span>daiwaroynet.jp/kyoto-ekimae</div>
+              <div id="pointer" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="study-note">Scratch study with a sample itinerary and simulated hotel availability.</p>
+</main>
+</body>
+</html>
