@@ -5,6 +5,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const hotel = document.querySelector('#hotel');
 const comment = document.querySelector('#comment');
 const approve = document.querySelector('#approve');
+const pin = document.querySelector('.comment-pin');
 const review = document.querySelector('#update-review');
 const originalDay = document.querySelector('#original-day');
 const revisedDay = document.querySelector('#revised-day');
@@ -20,12 +21,16 @@ const fullDuration = 17;
 let verdict;
 let playback;
 let dismissal;
+let commentClosed = false;
+let commentResolved = false;
+let commentMotion;
 
 function syncControls() {
   const time = timeline.time();
   const updated = time >= changed && verdict !== 'discard';
   hotel.inert = time < arrival;
-  comment.inert = time < read || time >= approval;
+  comment.inert = time < read || time >= approval || commentClosed;
+  pin.inert = time < read || time >= approval || commentResolved;
   review.inert = time < ready || Boolean(verdict);
   originalDay.setAttribute('aria-hidden', String(updated));
   revisedDay.setAttribute('aria-hidden', String(!updated));
@@ -50,11 +55,13 @@ timeline
   .addLabel('approve', approval)
   .to('#comment', { opacity: 0, y: 9, duration: .28, ease: 'sine.inOut' }, 'approve')
   .to('.comment-pin', { opacity: .66, duration: .28 }, 'approve')
+  .to('#board', { y: -346, duration: .65, ease: 'sine.inOut' }, 'approve+=.18')
   .addLabel('revise', 10.32)
   .to('#original-day', { opacity: 0, duration: .38, ease: 'sine.inOut' }, 'revise')
   .to('#revised-day', { opacity: 1, duration: .42, ease: 'sine.inOut' }, 'revise+=.09')
   .fromTo('.row-marks span', { opacity: 0, scaleX: .99 }, { opacity: 1, scaleX: 1, duration: .37, stagger: .1 }, 'revise+=.42')
-  .fromTo('#update-review', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .43, ease: 'power3.out' }, 11.68)
+  .fromTo('.day-table', { '--table-height': '889px' }, { '--table-height': '823px', duration: .42 }, 'revise+=.09')
+  .fromTo('#update-review', { opacity: 0, '--review-space': '0px' }, { opacity: 1, '--review-space': '110px', duration: .43, ease: 'power3.out' }, 11.68)
   .to('.row-marks span', { opacity: .38, duration: 1.5, ease: 'sine.inOut' }, 15.5);
 timeline.eventCallback('onUpdate', syncControls);
 window.__timelines = { 'board-upkeep': timeline };
@@ -62,11 +69,14 @@ window.__timelines = { 'board-upkeep': timeline };
 function stop() {
   playback?.kill();
   dismissal?.kill();
+  commentMotion?.kill();
   timeline.pause();
 }
 function reset(time) {
   stop();
   verdict = undefined;
+  commentClosed = false;
+  commentResolved = false;
   announcement.textContent = '';
   timeline.seek(time, false);
   syncControls();
@@ -98,12 +108,30 @@ function resolveUpdate(answer) {
   announcement.textContent = answer === 'keep' ? 'Day 2 changes kept.' : 'Day 2 restored to the previous itinerary.';
   const duration = reducedMotion.matches ? 0 : .28;
   dismissal = gsap.timeline({ defaults: { duration, ease: 'power2.out' } })
-    .to(review, { opacity: 0, y: 7 }, 0)
+    .to(review, { opacity: 0, '--review-space': '0px' }, 0)
     .to('.row-marks span', { opacity: 0 }, 0);
   if (answer === 'discard') {
-    dismissal.to(revisedDay, { opacity: 0 }, 0).to(originalDay, { opacity: 1 }, 0);
+    dismissal.to(revisedDay, { opacity: 0 }, 0)
+      .to(originalDay, { opacity: 1 }, 0)
+      .to('.day-table', { '--table-height': '889px' }, 0);
   }
 }
+function toggleComment(closed, resolved = false) {
+  commentClosed = closed;
+  commentResolved = resolved;
+  syncControls();
+  commentMotion?.kill();
+  const duration = reducedMotion.matches ? 0 : .2;
+  commentMotion = gsap.timeline({ defaults: { duration } })
+    .to(comment, { opacity: closed ? 0 : 1, y: closed ? 8 : 0 }, 0)
+    .to(pin, { opacity: resolved ? 0 : 1 }, 0);
+}
+pin.addEventListener('click', () => toggleComment(!commentClosed));
+document.querySelector('#close-comment').addEventListener('click', () => {
+  toggleComment(true);
+  pin.focus();
+});
+document.querySelector('#resolve-comment').addEventListener('click', () => toggleComment(true, true));
 document.querySelector('#keep').addEventListener('click', () => resolveUpdate('keep'));
 document.querySelector('#discard').addEventListener('click', () => resolveUpdate('discard'));
 document.querySelector('#replay').addEventListener('click', start);
