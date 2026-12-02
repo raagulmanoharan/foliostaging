@@ -1,0 +1,1 @@
+const e=document.querySelector(".footer-direction"),s=new IntersectionObserver(([i])=>{e.classList.toggle("is-in-view",i.isIntersecting&&!document.hidden)},{threshold:0});s.observe(e);document.addEventListener("visibilitychange",()=>{document.hidden?e.classList.remove("is-in-view"):(s.unobserve(e),s.observe(e))});

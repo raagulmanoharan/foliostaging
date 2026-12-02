@@ -11,8 +11,10 @@
     <meta name="robots" content="noindex">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>  <script type="module" crossorigin src="/foliostaging/assets/navigation-Dud2shit.js"></script>
   <script type="module" crossorigin src="/foliostaging/assets/snippets-hPQQRH9Z.js"></script>
+  <script type="module" crossorigin src="/foliostaging/assets/motion-D3r-G1tV.js"></script>
   <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-W97l8iMi.css">
   <link rel="stylesheet" crossorigin href="/foliostaging/assets/snippets-cUCC-GiG.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/motion-BNziV8xG.css">
   <link rel="stylesheet" crossorigin href="/foliostaging/assets/work-2xYi7zs5.css">
 </head>
   <body class="portfolio-home portfolio-next">
@@ -103,6 +105,52 @@
           </li>
         </ul>
       </section>
+    <footer class="footer-direction" id="footer" aria-label="Portfolio footer">
+      <div class="footer-horizon" aria-hidden="true">
+        <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <path id="horizon-curve" d="M-180 222 C100 148 280 204 520 167 S900 108 1110 146 S1400 140 1620 205"/>
+            <linearGradient id="horizon-spectrum" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#91b8e9" stop-opacity=".35"/>
+              <stop offset=".24" stop-color="#c5bded" stop-opacity=".5"/>
+              <stop offset=".48" stop-color="#9aa9d2" stop-opacity=".36"/>
+              <stop offset=".76" stop-color="#eff6ff"/>
+              <stop offset="1" stop-color="#d6c6ed" stop-opacity=".8"/>
+            </linearGradient>
+            <filter id="horizon-bloom" x="-20%" y="-200%" width="140%" height="500%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="2" seed="12" result="cloud"/>
+              <feDisplacementMap in="SourceGraphic" in2="cloud" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="22"/>
+            </filter>
+            <filter id="horizon-soft" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".009 .025" numOctaves="2" seed="7" result="cloud"/>
+              <feDisplacementMap in="SourceGraphic" in2="cloud" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
+          </defs>
+          <g class="horizon-atmosphere" filter="url(#horizon-bloom)" fill="none">
+            <use href="#horizon-curve" stroke="url(#horizon-spectrum)" stroke-width="90" opacity=".85"/>
+            <use href="#horizon-curve" stroke="#b2a0e8" stroke-width="40" opacity=".55" transform="translate(-20 12)"/>
+          </g>
+          <g class="horizon-light" filter="url(#horizon-soft)" fill="none">
+            <use href="#horizon-curve" stroke="#8ddfff" stroke-width="18" opacity=".55" transform="translate(-12 -4)"/>
+            <use href="#horizon-curve" stroke="#f5b5cb" stroke-width="22" opacity=".5" transform="translate(15 10)"/>
+            <use href="#horizon-curve" stroke="url(#horizon-spectrum)" stroke-width="32"/>
+          </g>
+        </svg>
+      </div>
+      <div class="footer-grain" aria-hidden="true"></div>
+      <div class="footer-direction-invitation">
+        <h2><span>I sketch it.</span><span>I build it.</span><span>I break it.</span><span>I make it better.</span></h2>
+      </div>
+      <div class="footer-contact" aria-label="Contact and social links">
+        <a class="about-link" href="mailto:raagulmanoharan@gmail.com">Email</a>
+        <a class="about-link" href="/foliostaging/cv/raagul-manoharan-cv.pdf" download="Raagul-Manoharan-CV.pdf">CV ↓</a>
+        <a class="about-link" href="https://www.linkedin.com/in/raagulmanoharan/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="about-link" href="https://www.instagram.com/raagulmanoharan/" target="_blank" rel="noopener">Instagram</a>
+        <a class="about-link" href="https://github.com/raagulmanoharan" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
     </main>
     <dialog class="snippet" aria-labelledby="snippet-title" data-snippet-dialog>
       <div class="snippet-frame">
