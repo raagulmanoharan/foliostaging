@@ -1,0 +1,1 @@
+import"./navigation-Dud2shit.js";const e=document.querySelector(".footer-direction"),i=new IntersectionObserver(([s])=>{e.classList.toggle("is-in-view",s.isIntersecting&&!document.hidden)},{threshold:0});i.observe(e);document.addEventListener("visibilitychange",()=>{document.hidden?e.classList.remove("is-in-view"):(i.unobserve(e),i.observe(e))});
