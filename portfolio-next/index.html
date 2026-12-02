@@ -9,11 +9,11 @@
     <link rel="icon" type="image/svg+xml" href="/foliostaging/favicon.svg" />
     <title>Raagul Manoharan</title>
     <meta name="robots" content="noindex">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>  <script type="module" crossorigin src="/foliostaging/assets/navigation-BKmjcO73.js"></script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>  <script type="module" crossorigin src="/foliostaging/assets/navigation-3Javf8Kt.js"></script>
   <script type="module" crossorigin src="/foliostaging/assets/snippets-hPQQRH9Z.js"></script>
-  <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-BB4ScDha.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-YC3wEAy6.css">
   <link rel="stylesheet" crossorigin href="/foliostaging/assets/snippets-cUCC-GiG.css">
-  <link rel="stylesheet" crossorigin href="/foliostaging/assets/work-xShQsWzR.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/work-T8p4DRl8.css">
 </head>
   <body class="portfolio-home portfolio-next">
     <!-- Custom cursor (fine-pointer devices only) -->
@@ -22,7 +22,12 @@
     <!-- Sticky "headroom" header: hides on scroll down, reveals on scroll up -->
     <header class="site-header" data-header>
       <nav class="header-inner" aria-label="Portfolio">
-        <button class="header-link header-link--left" type="button" data-drawer-open aria-controls="info-drawer" aria-expanded="false">( Resume )</button>
+        <div class="desktop-navigation" aria-label="Portfolio sections">
+          <a href="/foliostaging/portfolio-next/">Home</a>
+          <a href="/foliostaging/portfolio-next/#work">Work</a>
+          <a href="/foliostaging/portfolio-next/#writing">Writing</a>
+          <a href="/foliostaging/portfolio-next/#experiments">Experiments</a>
+        </div>
         <a class="header-link header-link--center" href="#intro" data-wordmark><span class="wordmark-full">Raagul Manoharan</span><span class="wordmark-short">RM</span></a>
         <details class="portfolio-nav" data-portfolio-nav>
           <summary aria-label="Navigate portfolio">RM <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -46,20 +51,16 @@
           <canvas data-motif aria-hidden="true"></canvas>
         </div>
         <div class="hero-footer">
+          <a class="work-eyebrow" href="#work">Selected works <span aria-hidden="true">↓</span></a>
           <ul class="social">
             <li><a href="mailto:raagulmanoharan@gmail.com"><span aria-hidden="true">&#8599;</span>Email</a></li>
             <li><a href="https://www.linkedin.com/in/raagulmanoharan/" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span>LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/raagulmanoharan/" target="_blank" rel="noopener"><span aria-hidden="true">&#8599;</span>Instagram</a></li>
           </ul>
         </div>
       </section>
       <section class="work-preview" id="work" aria-label="Work and explorations">
         <ul class="work-preview-grid">
-          <li>
-            <a class="work-preview-card" href="./case-preview/?project=product">
-              <div class="work-preview-media"><span>Visual placeholder</span></div>
-              <div class="work-preview-caption"><h2>Product case study</h2><span>Case study</span></div>
-            </a>
-          </li>
           <li>
             <a class="work-preview-card" href="#interaction-preview" data-snippet="interaction-preview" aria-haspopup="dialog">
               <div class="work-preview-media work-preview-media--lavender"><span>Visual placeholder</span></div>
@@ -72,23 +73,16 @@
               <div class="work-preview-caption"><h2>An experiment</h2><span>Snippet</span></div>
             </a>
           </li>
-        </ul>
-        <figure class="work-testimonial">
-          <p class="work-testimonial-label">Testimonial placeholder</p>
-          <blockquote>A space for a collaborator’s perspective on how we worked together.</blockquote>
-          <figcaption>Name and role to be added</figcaption>
-        </figure>
-        <ul class="work-preview-grid work-preview-grid--reverse">
+          <li class="work-preview-featured">
+            <a class="work-preview-card work-preview-card--case" href="./case-preview/?project=product">
+              <div class="work-preview-media"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>Product case study</h2><span>Case study</span><p class="work-preview-summary">Context, design decisions and the final work.</p></div>
+            </a>
+          </li>
           <li id="writing">
             <a class="work-preview-card" href="#writing-preview" data-snippet="writing-preview" aria-haspopup="dialog">
               <div class="work-preview-media work-preview-media--sand"><span>Visual placeholder</span></div>
               <div class="work-preview-caption"><h2>An essay or note</h2><span>Snippet</span></div>
-            </a>
-          </li>
-          <li>
-            <a class="work-preview-card" href="./case-preview/?project=platform">
-              <div class="work-preview-media work-preview-media--blue"><span>Visual placeholder</span></div>
-              <div class="work-preview-caption"><h2>Platform case study</h2><span>Case study</span></div>
             </a>
           </li>
           <li>
@@ -97,12 +91,13 @@
               <div class="work-preview-caption"><h2>A small exploration</h2><span>Snippet</span></div>
             </a>
           </li>
+          <li class="work-preview-featured">
+            <a class="work-preview-card work-preview-card--case" href="./case-preview/?project=platform">
+              <div class="work-preview-media work-preview-media--blue"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>Platform case study</h2><span>Case study</span><p class="work-preview-summary">Context, design decisions and the final work.</p></div>
+            </a>
+          </li>
         </ul>
-        <figure class="work-testimonial work-testimonial--closing">
-          <p class="work-testimonial-label">Testimonial placeholder</p>
-          <blockquote>A space for feedback on the work and the difference it made.</blockquote>
-          <figcaption>Name and role to be added</figcaption>
-        </figure>
       </section>
     </main>
     <dialog class="snippet" aria-labelledby="snippet-title" data-snippet-dialog>
