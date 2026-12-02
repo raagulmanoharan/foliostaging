@@ -7,10 +7,10 @@
     <title>Work and snippets | Raagul Manoharan</title>
     <link rel="icon" type="image/svg+xml" href="/foliostaging/favicon.svg">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
-    <script type="module" crossorigin src="/foliostaging/assets/portfolioCollection-BCjp8304.js"></script>
-    <link rel="modulepreload" crossorigin href="/foliostaging/assets/navigation-CgkT6utb.js">
-    <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-DTngDXuJ.css">
-    <link rel="stylesheet" crossorigin href="/foliostaging/assets/portfolioCollection-9q_-8XuR.css">
+    <script type="module" crossorigin src="/foliostaging/assets/portfolioCollection-BCZ92Kh4.js"></script>
+    <link rel="modulepreload" crossorigin href="/foliostaging/assets/navigation-i8dNmQw0.js">
+    <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-BxuPuVIc.css">
+    <link rel="stylesheet" crossorigin href="/foliostaging/assets/portfolioCollection-cUCC-GiG.css">
   </head>
   <body class="portfolio-collection">
     <header class="site-header" data-header>
@@ -65,44 +65,82 @@
     </main>
 
     <dialog class="snippet" aria-labelledby="snippet-title" data-snippet-dialog>
-      <div class="snippet-inner">
+      <div class="snippet-frame">
         <form method="dialog" class="snippet-toolbar">
-          <button class="snippet-close" aria-label="Close snippet" autofocus>×</button>
+          <button class="snippet-close" autofocus>Close</button>
+          <div class="snippet-pagination" role="group" aria-label="Browse snippets">
+            <button type="button" data-snippet-previous>Previous</button>
+            <button type="button" data-snippet-next>Next</button>
+          </div>
         </form>
         <div class="snippet-content" data-snippet-content></div>
       </div>
     </dialog>
 
     <template id="chat-essay">
-      <h2 id="snippet-title">Chat is the new skeuomorphism</h2>
-      <p>When the iPhone shipped, the first apps looked like the things they replaced. Notes had stitched leather. The bookshelf had wood grain. The voice recorder had a chrome microphone bolted to the screen.</p>
-      <p>It took years to stop decorating and start designing for the actual medium: touch, motion, a thing you use with one thumb while walking.</p>
-      <p>I think we’re doing it again.</p>
-      <a href="/foliostaging/#chat-is-the-new-skeuomorphism">Read the essay <span aria-hidden="true">↗</span></a>
+      <header class="snippet-heading">
+        <p>Essay · 2025</p>
+        <h2 id="snippet-title" tabindex="-1">Chat is the new skeuomorphism</h2>
+      </header>
+      <div class="snippet-copy">
+        <p>When the iPhone shipped, the first apps looked like the things they replaced. Notes had stitched leather. The bookshelf had wood grain. The voice recorder had a chrome microphone bolted to the screen.</p>
+        <p>It took years to stop decorating and start designing for the actual medium: touch, motion, a thing you use with one thumb while walking.</p>
+        <p>I think we’re doing it again.</p>
+        <a href="/foliostaging/#chat-is-the-new-skeuomorphism">Read the essay <span aria-hidden="true">↗</span></a>
+      </div>
     </template>
     <template id="jarwiz-stack">
-      <h2 id="snippet-title">How selected cards stack in Jarwiz</h2>
-      <p>I wanted people to see what they’d given the agent for context without filling the composer with labels. The stack keeps the selection close to the prompt. Open it to see each card and remove it individually.</p>
-      <img src="/foliostaging/work/jarwiz-common-stage-v2/selection-poster.webp" alt="The Jarwiz composer with its selected context cards stacked above it.">
-      <a href="/foliostaging/studies/jarwiz-stack-motion/">Try the motion study <span aria-hidden="true">↗</span></a>
+      <header class="snippet-heading">
+        <p>Interaction study · Jarwiz</p>
+        <h2 id="snippet-title" tabindex="-1">How selected cards stack in Jarwiz</h2>
+      </header>
+      <figure class="snippet-media">
+        <img src="/foliostaging/work/jarwiz-common-stage-v2/selection-poster.webp" alt="The Jarwiz composer with its selected context cards stacked above it." width="1920" height="1320">
+      </figure>
+      <div class="snippet-copy">
+        <p>I wanted people to see what they’d given the agent for context without filling the composer with labels. The stack keeps the selection close to the prompt. Open it to see each card and remove it individually.</p>
+        <a href="/foliostaging/studies/jarwiz-stack-motion/">Try the motion study <span aria-hidden="true">↗</span></a>
+        <a class="snippet-related" href="/foliostaging/case-studies/jarwiz/">Read the Jarwiz case study <span aria-hidden="true">↗</span></a>
+      </div>
     </template>
     <template id="relief">
-      <h2 id="snippet-title">Relief</h2>
-      <p>Turn what your camera sees into an instrument. Move a hand, find a melody and loop it.</p>
-      <img src="/foliostaging/fray/grainwave-cover.webp" alt="The Relief instrument interface in a phone mockup.">
-      <a href="/foliostaging/projects/relief.html">Explore Relief <span aria-hidden="true">↗</span></a>
+      <header class="snippet-heading">
+        <p>Experiment</p>
+        <h2 id="snippet-title" tabindex="-1">Relief</h2>
+      </header>
+      <figure class="snippet-media">
+        <img src="/foliostaging/fray/grainwave-cover.webp" alt="The Relief instrument interface in a phone mockup." width="1080" height="1350">
+      </figure>
+      <div class="snippet-copy">
+        <p>Turn what your camera sees into an instrument. Move a hand, find a melody and loop it.</p>
+        <a href="/foliostaging/projects/relief.html">Explore Relief <span aria-hidden="true">↗</span></a>
+      </div>
     </template>
     <template id="machinera">
-      <h2 id="snippet-title">Machinera</h2>
-      <p>Take a photo and watch its colours become yarn, then weave into a digital rug.</p>
-      <img src="/foliostaging/fray/machinera-greeting.webp" alt="The Machinera greeting over a mountain image.">
-      <a href="/foliostaging/projects/machinera.html">Explore Machinera <span aria-hidden="true">↗</span></a>
+      <header class="snippet-heading">
+        <p>Experiment</p>
+        <h2 id="snippet-title" tabindex="-1">Machinera</h2>
+      </header>
+      <figure class="snippet-media">
+        <img src="/foliostaging/fray/machinera-greeting.webp" alt="The Machinera greeting over a mountain image." width="1440" height="1080">
+      </figure>
+      <div class="snippet-copy">
+        <p>Take a photo and watch its colours become yarn, then weave into a digital rug.</p>
+        <a href="/foliostaging/projects/machinera.html">Explore Machinera <span aria-hidden="true">↗</span></a>
+      </div>
     </template>
     <template id="elsewhere">
-      <h2 id="snippet-title">Elsewhere</h2>
-      <p>A driving game about wandering. Follow the roads, tune the radio and photograph what catches your eye.</p>
-      <img src="/foliostaging/fray/elsewhere-latest.webp" alt="A road through the landscape in Elsewhere.">
-      <a href="/foliostaging/projects/elsewhere.html">Explore Elsewhere <span aria-hidden="true">↗</span></a>
+      <header class="snippet-heading">
+        <p>Experiment</p>
+        <h2 id="snippet-title" tabindex="-1">Elsewhere</h2>
+      </header>
+      <figure class="snippet-media">
+        <img src="/foliostaging/fray/elsewhere-latest.webp" alt="A road through the landscape in Elsewhere." width="1440" height="900">
+      </figure>
+      <div class="snippet-copy">
+        <p>A driving game about wandering. Follow the roads, tune the radio and photograph what catches your eye.</p>
+        <a href="/foliostaging/projects/elsewhere.html">Explore Elsewhere <span aria-hidden="true">↗</span></a>
+      </div>
     </template>
 
   </body>
