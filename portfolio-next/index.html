@@ -9,8 +9,11 @@
     <link rel="icon" type="image/svg+xml" href="/foliostaging/favicon.svg" />
     <title>Raagul Manoharan</title>
     <meta name="robots" content="noindex">
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>  <script type="module" crossorigin src="/foliostaging/assets/navigation-CbDoIep7.js"></script>
-  <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-BqtilVyc.css">
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>  <script type="module" crossorigin src="/foliostaging/assets/navigation-BKmjcO73.js"></script>
+  <script type="module" crossorigin src="/foliostaging/assets/snippets-hPQQRH9Z.js"></script>
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-BB4ScDha.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/snippets-cUCC-GiG.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/work-B8bd48wp.css">
 </head>
   <body class="portfolio-home portfolio-next">
     <!-- Custom cursor (fine-pointer devices only) -->
@@ -25,9 +28,9 @@
           <summary aria-label="Navigate portfolio">RM <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <ul>
             <li><a href="/foliostaging/portfolio-next/" aria-current="page"><span>Home</span></a></li>
-            <li><a href="/foliostaging/portfolio-next/collection/#work"><span>Work</span></a></li>
-            <li><a href="/foliostaging/portfolio-next/collection/#writing"><span>Writing</span></a></li>
-            <li><a href="/foliostaging/portfolio-next/collection/#experiments"><span>Experiments</span></a></li>
+            <li><a href="#work"><span>Work</span></a></li>
+            <li><a href="#writing"><span>Writing</span></a></li>
+            <li><a href="#experiments"><span>Experiments</span></a></li>
           </ul>
         </details>
       </nav>
@@ -49,6 +52,100 @@
           </ul>
         </div>
       </section>
+      <section class="work-preview" id="work" aria-label="Work and explorations">
+        <ul class="work-preview-grid">
+          <li>
+            <a class="work-preview-card" href="./case-preview/?project=product">
+              <div class="work-preview-media"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>Product case study</h2><span>Case study</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="work-preview-card" href="#interaction-preview" data-snippet="interaction-preview" aria-haspopup="dialog">
+              <div class="work-preview-media work-preview-media--lavender"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>An interaction study</h2><span>Snippet</span></div>
+            </a>
+          </li>
+          <li id="experiments">
+            <a class="work-preview-card" href="#experiment-preview" data-snippet="experiment-preview" aria-haspopup="dialog">
+              <div class="work-preview-media work-preview-media--sage"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>An experiment</h2><span>Snippet</span></div>
+            </a>
+          </li>
+          <li id="writing">
+            <a class="work-preview-card" href="#writing-preview" data-snippet="writing-preview" aria-haspopup="dialog">
+              <div class="work-preview-media work-preview-media--sand"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>An essay or note</h2><span>Snippet</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="work-preview-card" href="./case-preview/?project=platform">
+              <div class="work-preview-media work-preview-media--blue"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>Platform case study</h2><span>Case study</span></div>
+            </a>
+          </li>
+          <li>
+            <a class="work-preview-card" href="#exploration-preview" data-snippet="exploration-preview" aria-haspopup="dialog">
+              <div class="work-preview-media work-preview-media--rose"><span>Visual placeholder</span></div>
+              <div class="work-preview-caption"><h2>A small exploration</h2><span>Snippet</span></div>
+            </a>
+          </li>
+        </ul>
+      </section>
     </main>
+    <dialog class="snippet" aria-labelledby="snippet-title" data-snippet-dialog>
+      <div class="snippet-frame">
+        <form method="dialog" class="snippet-toolbar">
+          <button class="snippet-close" autofocus>Close</button>
+          <div class="snippet-pagination" role="group" aria-label="Browse snippets">
+            <button type="button" data-snippet-previous>Previous</button>
+            <button type="button" data-snippet-next>Next</button>
+          </div>
+        </form>
+        <div class="snippet-content" data-snippet-content></div>
+      </div>
+    </dialog>
+
+
+    <template id="interaction-preview">
+      <header class="snippet-heading">
+        <p>Interaction study · Placeholder</p>
+        <h2 id="snippet-title" tabindex="-1">An interaction study</h2>
+      </header>
+      <figure class="snippet-media">
+        <div class="work-preview-media work-preview-media--lavender"><span>Visual placeholder</span></div>
+      </figure>
+      <div class="snippet-copy"><p>A space for the work, the idea behind it, and what I learned along the way.</p></div>
+    </template>
+    <template id="experiment-preview">
+      <header class="snippet-heading">
+        <p>Experiment · Placeholder</p>
+        <h2 id="snippet-title" tabindex="-1">An experiment</h2>
+      </header>
+      <figure class="snippet-media">
+        <div class="work-preview-media work-preview-media--sage"><span>Visual placeholder</span></div>
+      </figure>
+      <div class="snippet-copy"><p>A space for the work, the idea behind it, and what I learned along the way.</p></div>
+    </template>
+    <template id="writing-preview">
+      <header class="snippet-heading">
+        <p>Essay · Placeholder</p>
+        <h2 id="snippet-title" tabindex="-1">An essay or note</h2>
+      </header>
+      <figure class="snippet-media">
+        <div class="work-preview-media work-preview-media--sand"><span>Visual placeholder</span></div>
+      </figure>
+      <div class="snippet-copy"><p>A space for the work, the idea behind it, and what I learned along the way.</p></div>
+    </template>
+    <template id="exploration-preview">
+      <header class="snippet-heading">
+        <p>Experiment · Placeholder</p>
+        <h2 id="snippet-title" tabindex="-1">A small exploration</h2>
+      </header>
+      <figure class="snippet-media">
+        <div class="work-preview-media work-preview-media--rose"><span>Visual placeholder</span></div>
+      </figure>
+      <div class="snippet-copy"><p>A space for the work, the idea behind it, and what I learned along the way.</p></div>
+    </template>
   </body>
 </html>
