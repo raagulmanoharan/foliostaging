@@ -7,10 +7,10 @@
   <title>Footer study | Raagul Manoharan</title>
   <link rel="icon" href="/foliostaging/favicon.svg" type="image/svg+xml">
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('folio-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}</script>
-  <script type="module" crossorigin src="/foliostaging/assets/portfolioFooterStudy-BTdbhFhU.js"></script>
+  <script type="module" crossorigin src="/foliostaging/assets/portfolioFooterStudy-8J2flQRE.js"></script>
   <link rel="modulepreload" crossorigin href="/foliostaging/assets/navigation-Dud2shit.js">
   <link rel="stylesheet" crossorigin href="/foliostaging/assets/navigation-W97l8iMi.css">
-  <link rel="stylesheet" crossorigin href="/foliostaging/assets/portfolioFooterStudy-Bikp76JY.css">
+  <link rel="stylesheet" crossorigin href="/foliostaging/assets/portfolioFooterStudy-DizzfCTu.css">
 </head>
 <body class="portfolio-collection footer-study">
     <header class="site-header" data-header>
@@ -97,20 +97,33 @@
       <div class="footer-horizon" aria-hidden="true">
         <svg viewBox="0 0 1440 200" preserveAspectRatio="none" focusable="false">
           <defs>
-            <path id="horizon-curve" d="M-200 205 Q720 85 1640 205"/>
-            <filter id="horizon-bloom" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="12"/></filter>
-            <linearGradient id="horizon-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7d8ff" stop-opacity=".35"/><stop offset="1" stop-color="#444758" stop-opacity="0"/></linearGradient>
+            <path id="horizon-curve" d="M-180 222 C100 148 280 204 520 167 S900 108 1110 146 S1400 140 1620 205"/>
+            <linearGradient id="horizon-spectrum" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#91b8e9" stop-opacity=".35"/>
+              <stop offset=".24" stop-color="#c5bded" stop-opacity=".5"/>
+              <stop offset=".48" stop-color="#9aa9d2" stop-opacity=".36"/>
+              <stop offset=".76" stop-color="#eff6ff"/>
+              <stop offset="1" stop-color="#d6c6ed" stop-opacity=".8"/>
+            </linearGradient>
+            <filter id="horizon-bloom" x="-20%" y="-200%" width="140%" height="500%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".008 .018" numOctaves="2" seed="12" result="cloud"/>
+              <feDisplacementMap in="SourceGraphic" in2="cloud" scale="24" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="22"/>
+            </filter>
+            <filter id="horizon-soft" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency=".009 .025" numOctaves="2" seed="7" result="cloud"/>
+              <feDisplacementMap in="SourceGraphic" in2="cloud" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+              <feGaussianBlur stdDeviation="9"/>
+            </filter>
           </defs>
-          <path d="M-200 205 Q720 85 1640 205 L1640 240 H-200Z" fill="url(#horizon-fill)"/>
-          <g filter="url(#horizon-bloom)" fill="none">
-            <use href="#horizon-curve" stroke="#b4caff" stroke-width="22" opacity=".7"/>
-            <use href="#horizon-curve" stroke="#ff94bb" stroke-width="8" transform="translate(0 5)"/>
+          <g class="horizon-atmosphere" filter="url(#horizon-bloom)" fill="none">
+            <use href="#horizon-curve" stroke="url(#horizon-spectrum)" stroke-width="90" opacity=".85"/>
+            <use href="#horizon-curve" stroke="#b2a0e8" stroke-width="40" opacity=".55" transform="translate(-20 12)"/>
           </g>
-          <g fill="none">
-            <use href="#horizon-curve" stroke="#8076ff" stroke-width="2" transform="translate(0 -6)"/>
-            <use href="#horizon-curve" stroke="#72eaff" stroke-width="2.5" transform="translate(0 -3)"/>
-            <use href="#horizon-curve" stroke="#ff9ea7" stroke-width="2.5" transform="translate(0 3)"/>
-            <use href="#horizon-curve" stroke="#fff" stroke-width="3"/>
+          <g class="horizon-light" filter="url(#horizon-soft)" fill="none">
+            <use href="#horizon-curve" stroke="#8ddfff" stroke-width="18" opacity=".55" transform="translate(-12 -4)"/>
+            <use href="#horizon-curve" stroke="#f5b5cb" stroke-width="22" opacity=".5" transform="translate(15 10)"/>
+            <use href="#horizon-curve" stroke="url(#horizon-spectrum)" stroke-width="32"/>
           </g>
         </svg>
       </div>
