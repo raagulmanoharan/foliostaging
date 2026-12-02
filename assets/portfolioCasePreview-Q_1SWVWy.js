@@ -1,0 +1,1 @@
+import"./navigation-CFRB5SAn.js";/* empty css             */const e=new URLSearchParams(location.search).get("project")==="platform",t=e?"Platform case study":"Product case study";document.querySelector("[data-preview-title]").textContent=t;document.title=t+" | Raagul Manoharan";
