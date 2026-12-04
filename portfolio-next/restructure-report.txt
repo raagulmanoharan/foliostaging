@@ -1,0 +1,727 @@
+# Staging portfolio restructure report
+
+Scope: /foliostaging/portfolio-next/ only. No main/production files or deployments changed.
+
+Both featured slots remain visible TODOs, as requested. This is a reviewable content structure, not a claim that the placeholder projects have shipped.
+
+## Files
+
+All source paths below are relative to /workspace/Folio/portfolio-next/.
+
+- content/items.js: authoritative content, profile, evidence slots, legacy aliases.
+- content/render.js: reusable item, overlay and case renderers.
+- content/runtime-items.js: generated overlay data only; do not edit.
+- layouts/hero.html and layouts/footer.html: preserved visual shells.
+- scripts/generate.mjs: generates static routes and shared shell.
+- scripts/validate.mjs: build-time content checks.
+- scripts/check.mjs: meaningful route, NDA, content and migration checks.
+- scripts/report.mjs: generates this exhaustive content checklist.
+- app.js: dialog, filters, intersection/reduced-motion video playback.
+- restructure.css: staging-only layout rules.
+- vite.config.js: isolated static multipage build.
+- Generated HTML: index.html, work/index.html, practice/index.html, lab/index.html, writing/index.html, about/index.html, work/leadership-story/index.html, work/builder-story/index.html, case-preview/index.html, collection/index.html.
+- RESTRUCTURE_REPORT.md: this report.
+
+Existing shared source, fonts, dice, grid, navigation treatment and organic footer are reused without changes to their production files. Older unused staging templates remain on disk but are no longer navigation targets.
+
+## Content model examples
+
+Edit content/items.js, then regenerate/build. Generated HTML is not the source of truth. Unknown years and dates intentionally use explicit TODO strings until confirmed; do not replace them with today's date. Placeholder experiment status is not presented as a verified status.
+
+### case-study
+
+```json
+{
+  "id": "leadership-story",
+  "type": "case-study",
+  "title": "[[TODO: Choose Command Center or Referral Management for the leadership story]]",
+  "org": "[[TODO: leadership-story: organisation]]",
+  "year": "[[TODO: leadership-story: year]]",
+  "tags": [],
+  "slots": [
+    2,
+    3,
+    12
+  ],
+  "placeholder": true,
+  "media": {
+    "kind": "none",
+    "src": "",
+    "alt": "[[TODO: leadership-story: visual and alt text]]"
+  },
+  "featured": true,
+  "summary": "[[TODO: leadership-story: outcome-first summary]]",
+  "role": "[[TODO: leadership-story: role and ownership]]",
+  "teamSize": "[[TODO: leadership-story: team composition]]",
+  "result": "[[TODO: leadership-story: confirmed headline result]]",
+  "sections": [
+    {
+      "id": 1,
+      "title": "Context + TL;DR",
+      "body": "[[TODO: leadership-story: Context + TL;DR]]"
+    },
+    {
+      "id": 2,
+      "title": "My role, team & scope",
+      "body": "[[TODO: leadership-story: My role, team & scope]]"
+    },
+    {
+      "id": 3,
+      "title": "The north star",
+      "body": "[[TODO: leadership-story: The north star]]"
+    },
+    {
+      "id": 4,
+      "title": "How I got people aligned",
+      "body": "[[TODO: leadership-story: How I got people aligned]]"
+    },
+    {
+      "id": 5,
+      "title": "What I built",
+      "body": "[[TODO: leadership-story: What I built]]"
+    },
+    {
+      "id": 6,
+      "title": "Who I brought along",
+      "body": "[[TODO: leadership-story: Who I brought along]]"
+    },
+    {
+      "id": 7,
+      "title": "Impact, and what didn’t work",
+      "body": "[[TODO: leadership-story: Impact, and what didn’t work]]"
+    },
+    {
+      "id": 8,
+      "title": "What’s next",
+      "body": "[[TODO: leadership-story: What’s next]]"
+    }
+  ],
+  "relatedSmallWorks": [],
+  "relatedArticles": []
+}
+```
+
+### small-work
+
+```json
+{
+  "id": "interaction-study",
+  "type": "small-work",
+  "title": "[[TODO: Add the interaction study title]]",
+  "org": "[[TODO: interaction-study: organisation]]",
+  "year": "[[TODO: interaction-study: year]]",
+  "tags": [],
+  "slots": [
+    8,
+    9
+  ],
+  "placeholder": true,
+  "media": {
+    "kind": "none",
+    "src": "",
+    "alt": "[[TODO: interaction-study: visual and alt text]]"
+  },
+  "role": "[[TODO: interaction-study: role]]",
+  "scope": "[[TODO: interaction-study: users, teams or products affected]]",
+  "impact": "[[TODO: interaction-study: confirmed impact]]"
+}
+```
+
+### article
+
+```json
+{
+  "id": "essay-note",
+  "type": "article",
+  "title": "[[TODO: Add an essay or note title that states its claim]]",
+  "org": "[[TODO: essay-note: organisation]]",
+  "year": "[[TODO: essay-note: year]]",
+  "tags": [],
+  "slots": [
+    13
+  ],
+  "placeholder": true,
+  "media": {
+    "kind": "none",
+    "src": "",
+    "alt": "[[TODO: essay-note: visual and alt text]]"
+  },
+  "kind": "note",
+  "claim": "[[TODO: essay-note: one-line argument]]",
+  "venue": "[[TODO: essay-note: publication venue]]",
+  "url": "[[TODO: essay-note: published URL]]"
+}
+```
+
+### side-project
+
+```json
+{
+  "id": "live-side-project",
+  "type": "side-project",
+  "title": "[[TODO: Add a finished, live side project]]",
+  "org": "[[TODO: live-side-project: organisation]]",
+  "year": "[[TODO: live-side-project: year]]",
+  "tags": [],
+  "slots": [
+    10
+  ],
+  "placeholder": true,
+  "media": {
+    "kind": "none",
+    "src": "",
+    "alt": "[[TODO: live-side-project: visual and alt text]]"
+  },
+  "oneLiner": "[[TODO: live-side-project: name and what it does]]",
+  "builtWith": [
+    "[[TODO: live-side-project: tools used]]"
+  ],
+  "url": "[[TODO: live-side-project: verify a finished project and its live URL]]"
+}
+```
+
+### experiment
+
+```json
+{
+  "id": "experiment",
+  "type": "experiment",
+  "title": "[[TODO: Add the experiment title]]",
+  "org": "[[TODO: experiment: organisation]]",
+  "year": "[[TODO: experiment: year]]",
+  "tags": [],
+  "slots": [
+    6
+  ],
+  "placeholder": true,
+  "media": {
+    "kind": "none",
+    "src": "",
+    "alt": "[[TODO: experiment: visual and alt text]]"
+  },
+  "question": "[[TODO: experiment: what was tested]]",
+  "tool": [
+    "[[TODO: experiment: tools used]]"
+  ],
+  "status": "exploring",
+  "learned": "[[TODO: experiment: one honest learning]]",
+  "date": "[[TODO: experiment: ISO date]]",
+  "statusPending": true
+}
+```
+
+## Evidence slot coverage
+
+★ minimum lead-role slots first. “Planned” means a placeholder, not validated evidence. The confirmed talk supplies point of view only. No confirmed evidence yet supports the other slots.
+
+| Slot | Planned items | Confirmed items |
+|---|---|---|
+| ★ 1. North star / vision | vision-prototype | None |
+| ★ 3. Changing how teams work | leadership-story, team-workflow | None |
+| ★ 5. A framework | design-framework | None |
+| ★ 6. AI tooling / agent workflow | builder-story, agent-workflow, experiment | None |
+| ★ 8. Designing for AI behaviour | interaction-study | None |
+| ★ 9. Micro-interaction / motion | interaction-study, shipped-interaction, small-exploration | None |
+| ★ 12. Measured impact | leadership-story | None |
+| 2. Leading through ambiguity | leadership-story | None |
+| 4. Influence upward | vision-prototype | None |
+| 7. Design-to-code / governance | builder-story, design-governance | None |
+| 10. Shipped in code | builder-story, shipped-interaction, live-side-project | None |
+| 11. Dense product UI | dense-product-ui | None |
+| 13. Point of view | essay-note | speculative-roadmaps |
+
+All 13 slots have a planned or confirmed item. Only slot 13 has supplied, non-placeholder evidence. Slots 12 and 13 appear as badges and are not separate Practice groups.
+
+## TODOs by page
+
+TODOs repeated across pages are intentionally listed in each location. The footer TODO appears on all pages. Overlay-only fields are listed separately.
+
+### /
+
+- [[TODO: Add a change to how teams work]]
+- [[TODO: Add a complex product UI example]]
+- [[TODO: Add a design-to-code governance example]]
+- [[TODO: Add a framework applied in practice]]
+- [[TODO: Add a vision prototype]]
+- [[TODO: Add an AI tooling or agent workflow example]]
+- [[TODO: Add an interaction shipped in code]]
+- [[TODO: Add the interaction study title]]
+- [[TODO: Choose Command Center or Referral Management for the leadership story]]
+- [[TODO: Confirm Substrate or another project for the builder story]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: Home: confirmed headline number from measured impact]]
+- [[TODO: agent-workflow: organisation]]
+- [[TODO: agent-workflow: visual and alt text]]
+- [[TODO: agent-workflow: year]]
+- [[TODO: builder-story: confirmed headline result]]
+- [[TODO: builder-story: outcome-first summary]]
+- [[TODO: builder-story: visual and alt text]]
+- [[TODO: confirm reading or viewing time]]
+- [[TODO: dense-product-ui: organisation]]
+- [[TODO: dense-product-ui: visual and alt text]]
+- [[TODO: dense-product-ui: year]]
+- [[TODO: design-framework: organisation]]
+- [[TODO: design-framework: visual and alt text]]
+- [[TODO: design-framework: year]]
+- [[TODO: design-governance: organisation]]
+- [[TODO: design-governance: visual and alt text]]
+- [[TODO: design-governance: year]]
+- [[TODO: essay-note: one-line argument]]
+- [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: published URL]]
+- [[TODO: essay-note: year]]
+- [[TODO: experiment: ISO date]]
+- [[TODO: experiment: confirm status]]
+- [[TODO: experiment: one honest learning]]
+- [[TODO: experiment: tools used]]
+- [[TODO: experiment: visual and alt text]]
+- [[TODO: experiment: what was tested]]
+- [[TODO: experiment: year]]
+- [[TODO: interaction-study: organisation]]
+- [[TODO: interaction-study: visual and alt text]]
+- [[TODO: interaction-study: year]]
+- [[TODO: leadership-story: confirmed headline result]]
+- [[TODO: leadership-story: outcome-first summary]]
+- [[TODO: leadership-story: visual and alt text]]
+- [[TODO: live-side-project: name and what it does]]
+- [[TODO: live-side-project: tools used]]
+- [[TODO: live-side-project: verify a finished project and its live URL]]
+- [[TODO: live-side-project: visual and alt text]]
+- [[TODO: live-side-project: year]]
+- [[TODO: shipped-interaction: organisation]]
+- [[TODO: shipped-interaction: visual and alt text]]
+- [[TODO: shipped-interaction: year]]
+- [[TODO: small-exploration: ISO date]]
+- [[TODO: small-exploration: confirm status]]
+- [[TODO: small-exploration: one honest learning]]
+- [[TODO: small-exploration: tools used]]
+- [[TODO: small-exploration: visual and alt text]]
+- [[TODO: small-exploration: what was tested]]
+- [[TODO: small-exploration: year]]
+- [[TODO: team-workflow: organisation]]
+- [[TODO: team-workflow: visual and alt text]]
+- [[TODO: team-workflow: year]]
+- [[TODO: verify live status]]
+- [[TODO: vision-prototype: organisation]]
+- [[TODO: vision-prototype: visual and alt text]]
+- [[TODO: vision-prototype: year]]
+
+### /work/
+
+- [[TODO: Choose Command Center or Referral Management for the leadership story]]
+- [[TODO: Confirm Substrate or another project for the builder story]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: builder-story: confirmed headline result]]
+- [[TODO: builder-story: outcome-first summary]]
+- [[TODO: builder-story: role and ownership]]
+- [[TODO: builder-story: team composition]]
+- [[TODO: builder-story: visual and alt text]]
+- [[TODO: builder-story: year]]
+- [[TODO: leadership-story: confirmed headline result]]
+- [[TODO: leadership-story: outcome-first summary]]
+- [[TODO: leadership-story: role and ownership]]
+- [[TODO: leadership-story: team composition]]
+- [[TODO: leadership-story: visual and alt text]]
+- [[TODO: leadership-story: year]]
+
+### /practice/
+
+- [[TODO: Add a change to how teams work]]
+- [[TODO: Add a complex product UI example]]
+- [[TODO: Add a design-to-code governance example]]
+- [[TODO: Add a finished, live side project]]
+- [[TODO: Add a framework applied in practice]]
+- [[TODO: Add a vision prototype]]
+- [[TODO: Add an AI tooling or agent workflow example]]
+- [[TODO: Add an interaction shipped in code]]
+- [[TODO: Add the experiment title]]
+- [[TODO: Add the interaction study title]]
+- [[TODO: Choose Command Center or Referral Management for the leadership story]]
+- [[TODO: Confirm Substrate or another project for the builder story]]
+- [[TODO: Confirm whether the small exploration shipped]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: agent-workflow: organisation]]
+- [[TODO: agent-workflow: year]]
+- [[TODO: builder-story: organisation]]
+- [[TODO: builder-story: year]]
+- [[TODO: dense-product-ui: organisation]]
+- [[TODO: dense-product-ui: year]]
+- [[TODO: design-framework: organisation]]
+- [[TODO: design-framework: year]]
+- [[TODO: design-governance: organisation]]
+- [[TODO: design-governance: year]]
+- [[TODO: experiment: organisation]]
+- [[TODO: experiment: year]]
+- [[TODO: interaction-study: organisation]]
+- [[TODO: interaction-study: year]]
+- [[TODO: leadership-story: organisation]]
+- [[TODO: leadership-story: year]]
+- [[TODO: live-side-project: organisation]]
+- [[TODO: live-side-project: year]]
+- [[TODO: shipped-interaction: organisation]]
+- [[TODO: shipped-interaction: year]]
+- [[TODO: small-exploration: organisation]]
+- [[TODO: small-exploration: year]]
+- [[TODO: team-workflow: organisation]]
+- [[TODO: team-workflow: year]]
+- [[TODO: vision-prototype: organisation]]
+- [[TODO: vision-prototype: year]]
+
+### /lab/
+
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: experiment: ISO date]]
+- [[TODO: experiment: confirm status]]
+- [[TODO: experiment: one honest learning]]
+- [[TODO: experiment: tools used]]
+- [[TODO: experiment: visual and alt text]]
+- [[TODO: experiment: what was tested]]
+- [[TODO: experiment: year]]
+- [[TODO: live-side-project: name and what it does]]
+- [[TODO: live-side-project: tools used]]
+- [[TODO: live-side-project: verify a finished project and its live URL]]
+- [[TODO: live-side-project: visual and alt text]]
+- [[TODO: live-side-project: year]]
+- [[TODO: small-exploration: ISO date]]
+- [[TODO: small-exploration: confirm status]]
+- [[TODO: small-exploration: one honest learning]]
+- [[TODO: small-exploration: tools used]]
+- [[TODO: small-exploration: visual and alt text]]
+- [[TODO: small-exploration: what was tested]]
+- [[TODO: small-exploration: year]]
+- [[TODO: verify live status]]
+
+### /writing/
+
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: confirm reading or viewing time]]
+- [[TODO: essay-note: one-line argument]]
+- [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: published URL]]
+- [[TODO: essay-note: year]]
+
+### /about/
+
+- [[TODO: About: a permissioned quote from someone I have led or worked with]]
+- [[TODO: About: how I work with AI agents]]
+- [[TODO: About: how I work with Engineering]]
+- [[TODO: About: how I work with Leadership]]
+- [[TODO: About: how I work with PM]]
+- [[TODO: About: leadership principle 1]]
+- [[TODO: About: leadership principle 2]]
+- [[TODO: About: leadership principle 3]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+
+### /work/leadership-story/
+
+- [[TODO: Choose Command Center or Referral Management for the leadership story]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: leadership-story: Context + TL;DR]]
+- [[TODO: leadership-story: How I got people aligned]]
+- [[TODO: leadership-story: Impact, and what didn’t work]]
+- [[TODO: leadership-story: My role, team & scope]]
+- [[TODO: leadership-story: The north star]]
+- [[TODO: leadership-story: What I built]]
+- [[TODO: leadership-story: What’s next]]
+- [[TODO: leadership-story: Who I brought along]]
+- [[TODO: leadership-story: confirmed headline result]]
+- [[TODO: leadership-story: link related small works and writing]]
+- [[TODO: leadership-story: outcome-first summary]]
+- [[TODO: leadership-story: role and ownership]]
+- [[TODO: leadership-story: team composition]]
+- [[TODO: leadership-story: visual and alt text]]
+- [[TODO: leadership-story: year]]
+
+### /work/builder-story/
+
+- [[TODO: Confirm Substrate or another project for the builder story]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: builder-story: Context + TL;DR]]
+- [[TODO: builder-story: How I got people aligned]]
+- [[TODO: builder-story: Impact, and what didn’t work]]
+- [[TODO: builder-story: My role, team & scope]]
+- [[TODO: builder-story: The north star]]
+- [[TODO: builder-story: What I built]]
+- [[TODO: builder-story: What’s next]]
+- [[TODO: builder-story: Who I brought along]]
+- [[TODO: builder-story: confirmed headline result]]
+- [[TODO: builder-story: link related small works and writing]]
+- [[TODO: builder-story: outcome-first summary]]
+- [[TODO: builder-story: role and ownership]]
+- [[TODO: builder-story: team composition]]
+- [[TODO: builder-story: visual and alt text]]
+- [[TODO: builder-story: year]]
+
+### /case-preview/
+
+No new TODOs; redirect only.
+
+### /collection/
+
+No new TODOs; redirect only.
+
+### Small-work and legacy overlays (Home / Practice / old hashes)
+
+**interaction-study**
+
+- [[TODO: Add the interaction study title]]
+- [[TODO: interaction-study: confirmed impact]]
+- [[TODO: interaction-study: role]]
+- [[TODO: interaction-study: users, teams or products affected]]
+- [[TODO: interaction-study: visual and alt text]]
+
+**vision-prototype**
+
+- [[TODO: Add a vision prototype]]
+- [[TODO: vision-prototype: confirmed impact]]
+- [[TODO: vision-prototype: role]]
+- [[TODO: vision-prototype: users, teams or products affected]]
+- [[TODO: vision-prototype: visual and alt text]]
+
+**team-workflow**
+
+- [[TODO: Add a change to how teams work]]
+- [[TODO: team-workflow: confirmed impact]]
+- [[TODO: team-workflow: role]]
+- [[TODO: team-workflow: users, teams or products affected]]
+- [[TODO: team-workflow: visual and alt text]]
+
+**design-framework**
+
+- [[TODO: Add a framework applied in practice]]
+- [[TODO: design-framework: confirmed impact]]
+- [[TODO: design-framework: role]]
+- [[TODO: design-framework: users, teams or products affected]]
+- [[TODO: design-framework: visual and alt text]]
+
+**agent-workflow**
+
+- [[TODO: Add an AI tooling or agent workflow example]]
+- [[TODO: agent-workflow: confirmed impact]]
+- [[TODO: agent-workflow: role]]
+- [[TODO: agent-workflow: users, teams or products affected]]
+- [[TODO: agent-workflow: visual and alt text]]
+
+**design-governance**
+
+- [[TODO: Add a design-to-code governance example]]
+- [[TODO: design-governance: confirmed impact]]
+- [[TODO: design-governance: role]]
+- [[TODO: design-governance: users, teams or products affected]]
+- [[TODO: design-governance: visual and alt text]]
+
+**shipped-interaction**
+
+- [[TODO: Add an interaction shipped in code]]
+- [[TODO: shipped-interaction: confirmed impact]]
+- [[TODO: shipped-interaction: role]]
+- [[TODO: shipped-interaction: users, teams or products affected]]
+- [[TODO: shipped-interaction: visual and alt text]]
+
+**dense-product-ui**
+
+- [[TODO: Add a complex product UI example]]
+- [[TODO: dense-product-ui: confirmed impact]]
+- [[TODO: dense-product-ui: role]]
+- [[TODO: dense-product-ui: users, teams or products affected]]
+- [[TODO: dense-product-ui: visual and alt text]]
+
+**essay-note**
+
+- [[TODO: Add an essay or note title that states its claim]]
+- [[TODO: essay-note: one-line argument]]
+- [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: published URL]]
+- [[TODO: essay-note: visual and alt text]]
+- [[TODO: essay-note: year]]
+
+**speculative-roadmaps**
+
+- [[TODO: speculative-roadmaps: talk cover and alt text]]
+
+**experiment**
+
+- [[TODO: Add the experiment title]]
+- [[TODO: experiment: confirm status]]
+- [[TODO: experiment: one honest learning]]
+- [[TODO: experiment: tools used]]
+- [[TODO: experiment: visual and alt text]]
+- [[TODO: experiment: what was tested]]
+
+**small-exploration**
+
+- [[TODO: Confirm whether the small exploration shipped]]
+- [[TODO: small-exploration: confirm status]]
+- [[TODO: small-exploration: one honest learning]]
+- [[TODO: small-exploration: tools used]]
+- [[TODO: small-exploration: visual and alt text]]
+- [[TODO: small-exploration: what was tested]]
+
+### Complete data checklist (including fields not currently displayed)
+
+- [[TODO: About: a permissioned quote from someone I have led or worked with]]
+- [[TODO: About: how I work with AI agents]]
+- [[TODO: About: how I work with Engineering]]
+- [[TODO: About: how I work with Leadership]]
+- [[TODO: About: how I work with PM]]
+- [[TODO: About: leadership principle 1]]
+- [[TODO: About: leadership principle 2]]
+- [[TODO: About: leadership principle 3]]
+- [[TODO: Add a change to how teams work]]
+- [[TODO: Add a complex product UI example]]
+- [[TODO: Add a design-to-code governance example]]
+- [[TODO: Add a finished, live side project]]
+- [[TODO: Add a framework applied in practice]]
+- [[TODO: Add a vision prototype]]
+- [[TODO: Add an AI tooling or agent workflow example]]
+- [[TODO: Add an essay or note title that states its claim]]
+- [[TODO: Add an interaction shipped in code]]
+- [[TODO: Add the experiment title]]
+- [[TODO: Add the interaction study title]]
+- [[TODO: Choose Command Center or Referral Management for the leadership story]]
+- [[TODO: Confirm Substrate or another project for the builder story]]
+- [[TODO: Confirm whether the small exploration shipped]]
+- [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: Home: confirmed headline number from measured impact]]
+- [[TODO: agent-workflow: confirmed impact]]
+- [[TODO: agent-workflow: organisation]]
+- [[TODO: agent-workflow: role]]
+- [[TODO: agent-workflow: users, teams or products affected]]
+- [[TODO: agent-workflow: visual and alt text]]
+- [[TODO: agent-workflow: year]]
+- [[TODO: builder-story: Context + TL;DR]]
+- [[TODO: builder-story: How I got people aligned]]
+- [[TODO: builder-story: Impact, and what didn’t work]]
+- [[TODO: builder-story: My role, team & scope]]
+- [[TODO: builder-story: The north star]]
+- [[TODO: builder-story: What I built]]
+- [[TODO: builder-story: What’s next]]
+- [[TODO: builder-story: Who I brought along]]
+- [[TODO: builder-story: confirmed headline result]]
+- [[TODO: builder-story: organisation]]
+- [[TODO: builder-story: outcome-first summary]]
+- [[TODO: builder-story: role and ownership]]
+- [[TODO: builder-story: team composition]]
+- [[TODO: builder-story: visual and alt text]]
+- [[TODO: builder-story: year]]
+- [[TODO: dense-product-ui: confirmed impact]]
+- [[TODO: dense-product-ui: organisation]]
+- [[TODO: dense-product-ui: role]]
+- [[TODO: dense-product-ui: users, teams or products affected]]
+- [[TODO: dense-product-ui: visual and alt text]]
+- [[TODO: dense-product-ui: year]]
+- [[TODO: design-framework: confirmed impact]]
+- [[TODO: design-framework: organisation]]
+- [[TODO: design-framework: role]]
+- [[TODO: design-framework: users, teams or products affected]]
+- [[TODO: design-framework: visual and alt text]]
+- [[TODO: design-framework: year]]
+- [[TODO: design-governance: confirmed impact]]
+- [[TODO: design-governance: organisation]]
+- [[TODO: design-governance: role]]
+- [[TODO: design-governance: users, teams or products affected]]
+- [[TODO: design-governance: visual and alt text]]
+- [[TODO: design-governance: year]]
+- [[TODO: essay-note: one-line argument]]
+- [[TODO: essay-note: organisation]]
+- [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: published URL]]
+- [[TODO: essay-note: visual and alt text]]
+- [[TODO: essay-note: year]]
+- [[TODO: experiment: ISO date]]
+- [[TODO: experiment: one honest learning]]
+- [[TODO: experiment: organisation]]
+- [[TODO: experiment: tools used]]
+- [[TODO: experiment: visual and alt text]]
+- [[TODO: experiment: what was tested]]
+- [[TODO: experiment: year]]
+- [[TODO: interaction-study: confirmed impact]]
+- [[TODO: interaction-study: organisation]]
+- [[TODO: interaction-study: role]]
+- [[TODO: interaction-study: users, teams or products affected]]
+- [[TODO: interaction-study: visual and alt text]]
+- [[TODO: interaction-study: year]]
+- [[TODO: leadership-story: Context + TL;DR]]
+- [[TODO: leadership-story: How I got people aligned]]
+- [[TODO: leadership-story: Impact, and what didn’t work]]
+- [[TODO: leadership-story: My role, team & scope]]
+- [[TODO: leadership-story: The north star]]
+- [[TODO: leadership-story: What I built]]
+- [[TODO: leadership-story: What’s next]]
+- [[TODO: leadership-story: Who I brought along]]
+- [[TODO: leadership-story: confirmed headline result]]
+- [[TODO: leadership-story: organisation]]
+- [[TODO: leadership-story: outcome-first summary]]
+- [[TODO: leadership-story: role and ownership]]
+- [[TODO: leadership-story: team composition]]
+- [[TODO: leadership-story: visual and alt text]]
+- [[TODO: leadership-story: year]]
+- [[TODO: live-side-project: name and what it does]]
+- [[TODO: live-side-project: organisation]]
+- [[TODO: live-side-project: tools used]]
+- [[TODO: live-side-project: verify a finished project and its live URL]]
+- [[TODO: live-side-project: visual and alt text]]
+- [[TODO: live-side-project: year]]
+- [[TODO: shipped-interaction: confirmed impact]]
+- [[TODO: shipped-interaction: organisation]]
+- [[TODO: shipped-interaction: role]]
+- [[TODO: shipped-interaction: users, teams or products affected]]
+- [[TODO: shipped-interaction: visual and alt text]]
+- [[TODO: shipped-interaction: year]]
+- [[TODO: small-exploration: ISO date]]
+- [[TODO: small-exploration: one honest learning]]
+- [[TODO: small-exploration: organisation]]
+- [[TODO: small-exploration: tools used]]
+- [[TODO: small-exploration: visual and alt text]]
+- [[TODO: small-exploration: what was tested]]
+- [[TODO: small-exploration: year]]
+- [[TODO: speculative-roadmaps: talk cover and alt text]]
+- [[TODO: team-workflow: confirmed impact]]
+- [[TODO: team-workflow: organisation]]
+- [[TODO: team-workflow: role]]
+- [[TODO: team-workflow: users, teams or products affected]]
+- [[TODO: team-workflow: visual and alt text]]
+- [[TODO: team-workflow: year]]
+- [[TODO: vision-prototype: confirmed impact]]
+- [[TODO: vision-prototype: organisation]]
+- [[TODO: vision-prototype: role]]
+- [[TODO: vision-prototype: users, teams or products affected]]
+- [[TODO: vision-prototype: visual and alt text]]
+- [[TODO: vision-prototype: year]]
+
+## Validation and review
+
+- Production build passes under /foliostaging/. Three.js emits the existing large-chunk advisory; no build errors.
+- 15 content items: 2 provisional cases, 8 small-work placeholders, 2 articles (one supplied talk, one placeholder), 1 unconfirmed side project, 2 experiment placeholders.
+- Unit checks: eight-section public cases; NDA exposes only 1, 2, 7; NDA real media rejected; required fields/slots enforced; counts warn rather than fail; chronological sorting; home order; talk migrated from About to Writing.
+- Browser checks at 1440, 390 and 320 px: all six pages and case route load with no horizontal overflow, one h1, footer and no JavaScript errors.
+- Keyboard overlay checks: Enter, initial focus, Previous/Next, Escape and return to opener. Native modal dialog confines focus.
+- Lab filters: status, tool and year, reset and empty state. Unknown status is “Needs details,” not a false “shipped” claim.
+- Legacy overlay hashes and both old case query URLs verified, CV returns 200.
+- Clip lifecycle uses IntersectionObserver, tab visibility and reduced-motion preference. No clips supplied yet; no fabricated videos added.
+- Desktop/mobile screenshots reviewed.
+
+## Local development
+
+Run from /workspace/Folio:
+
+```sh
+node portfolio-next/scripts/validate.mjs
+node portfolio-next/scripts/check.mjs
+node portfolio-next/scripts/report.mjs
+npx vite --config portfolio-next/vite.config.js --host 0.0.0.0
+```
+
+Open the local server at /foliostaging/portfolio-next/. Content is generated when Vite loads its config. Restart Vite after editing content or templates.
+
+## Build and deploy (staging only)
+
+```sh
+npx vite build --config portfolio-next/vite.config.js --outDir /tmp/folio-next-restructure-build --emptyOutDir
+```
+
+Copy only this isolated build's portfolio-next/ routes and newly emitted hashed assets to a clean checkout of https://github.com/raagulmanoharan/foliostaging.git. Keep older hashed assets because other staging pages may use them. Never run a production-root build or push to the main portfolio repository. The existing CV stays at /foliostaging/cv/raagul-manoharan-cv.pdf.
+
+Review the exact changed file list, commit only those staging paths, then push to the foliostaging repository. Its GitHub Pages workflow publishes automatically. Verify the workflow and hosted HTML/assets before reporting completion.
+
+Review URL: https://raagulmanoharan.github.io/foliostaging/portfolio-next/
