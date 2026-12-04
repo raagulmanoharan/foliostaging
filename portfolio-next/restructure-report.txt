@@ -1,44 +1,40 @@
-# Staging navigation and IA follow-up
+# Portfolio IA: final brief implementation
 
-Applies only to /foliostaging/portfolio-next/. This report supersedes the previous restructure report. Main portfolio source and published pages were not changed.
+This replaces the earlier follow-up reports. Scope: /foliostaging/portfolio-next/ only. Main portfolio source and production deployment are unchanged.
 
-## What changed
+## Final structure
 
-- Each page has a one-sentence purpose line matching its meta description, breadcrumbs and a footer location trail. Home sections have concise descriptions and links to their canonical pages.
-- Page and detail navigation includes upward and Next links. Groups carry counts, Practice slots are numbered, populated sets get jump bars, and groups expand after four items. Collections over 12 items use compact rows. Tags are detail-only.
-- Each type has a canonical home: case studies and small works in Work; side projects and experiments in Lab; articles in Writing.
-- Work has all small works, grouped by parent, then Other work. Home avoids repeating children already shown under featured cases.
-- Practice hides empty slots/tiers and excludes placeholders. It currently shows the specified TODO because no supplied real item has a tier slot. The real talk has slot 13, which is a badge rather than a tier. ?coverage=1 enables the optional owner audit.
-- Featured covers are 16:9; small works use 3/2/1 columns at 1024/640/<640 px; Lab uses compact cards or a list; Writing uses a text list.
-- Grid cards have a title and one details line. No labelled fields, Planned chips or normal-mode Placeholder chips. Type labels appear only in mixed sections.
-- Lab and Writing details expand in place, and incoming #id links open the relevant detail.
-- RM is always a home link. Menu is a separate button below 768 px. Full navigation is visible from 768 px. Active Work includes nested case routes. Footer repeats the five primary links.
-- Case pages have All work at the top and cycling Next case study at the bottom.
-- Overlay navigation uses the group it was opened from. Close restores scroll and keyboard focus; old links still resolve.
-- Also in is generated at build time, ordered parent → Practice tiers → bidirectional related items, deduplicated and capped at four.
+- Home: unchanged hero → two unassigned flagship TODOs → eight mixed tiles ordered by home.order → More in Practice / Lab / About → footer. No visible type-section headings and no View all links.
+- Practice: only real, tagged evidence appears by tier and numbered slot. It currently shows [[TODO: tag real items with slots]]. ?coverage=1 is the optional owner view.
+- Lab: Side projects / Experiments / Writing, counts, jump links, isolated experiment status filter and expandable detail views. Writing is only subgrouped when it has more than four items.
+- Case studies: Home / title breadcrumb, ← Home, eight-section structure, child small works in section 5, cycling Next case study.
+- About: existing content with purpose, breadcrumb and Next: Practice.
+- Header/footer nav: Practice / Lab / About; header CV download and footer contacts retained. RM is always a home link; separate Menu button below 768 px.
 
 ## Files changed or added
 
-Paths relative to /workspace/Folio/portfolio-next/:
+All source paths are under /workspace/Folio/portfolio-next/:
 
-- content/items.js: remove slot-named items, add 3 generic placeholders, related arrays and optional parent fields, legacy aliases.
-- content/groups.js (new): reusable group limits, counts and jump bars.
-- content/relationships.js (new): resolve two-way relationships and canonical destinations at build time.
-- content/render.js: concise cards, expanded details, Also in, child embeds, case navigation.
-- content/runtime-items.js: generated runtime data and aliases; edit items.js, not this file.
-- scripts/generate.mjs: canonical page sections, parent groups, sparse Practice, header/footer navigation.
-- scripts/validate.mjs: reject slot names as items, warn about non-craft small works and missing related IDs, enforce at most three placeholder small works.
-- scripts/check.mjs: functional checks including synthetic parent/related fixtures.
-- scripts/report.mjs: this report and updated TODO inventory.
-- navigation.js: separate Menu button and section-active navigation.
-- app.js: grouped overlays, focus/scroll return, coverage mode and deep-link expanded details.
-- ia.css (new): navigation and density overrides. Existing hero/type/colour/gradient styles are unchanged.
-- Generated pages: index.html, work/index.html, practice/index.html, lab/index.html, writing/index.html, about/index.html, work/leadership-story/index.html, work/builder-story/index.html, case-preview/index.html, collection/index.html.
+- content/items.js: authoritative items, generic small works, home ordering, related/parent fields, aliases and page purposes.
+- content/relationships.js: canonical destinations and build-time bidirectional Also in links.
+- content/groups.js: slot expansion and populated jump bars.
+- content/render.js: curated tiles, concise cards, expanded Lab details, local overlays, case navigation and detail links.
+- content/runtime-items.js: generated overlay data, not an authoring source.
+- scripts/generate.mjs: final routes, curated home, consolidated Lab, Practice, redirects, header/footer and breadcrumbs.
+- scripts/validate.mjs: slot names, small-work craft tags, home size/order, home count warnings and related IDs.
+- scripts/check.mjs: final data/render checks and isolated fixture coverage.
+- scripts/report.mjs: current report/TODO inventory.
+- navigation.js: separate Menu button and current-page state.
+- app.js: group-scoped overlays, scroll/focus return, Lab deep links/filtering, old hash redirects, coverage mode.
+- ia.css: density/navigation overrides using existing visual tokens.
+- Generated HTML: index.html, practice/index.html, lab/index.html, about/index.html, work/leadership-story/index.html, work/builder-story/index.html, work/index.html, writing/index.html, case-preview/index.html, collection/index.html.
 - RESTRUCTURE_REPORT.md: this report.
 
-## Content removed / renamed
+The hero HTML was compared byte-for-byte with the pre-change snapshot. Existing shared dice, type, colour and gradient source files were hash-checked unchanged. Placeholder washes retain their existing treatment. Purpose lines for Practice/Lab use the final brief's supplied copy.
 
-Removed the eight slot-derived placeholder records:
+## Content removals / additions
+
+Removed these slot-derived placeholder records:
 
 - interaction-study
 - vision-prototype
@@ -49,35 +45,60 @@ Removed the eight slot-derived placeholder records:
 - shipped-interaction
 - dense-product-ui
 
-Replaced by small-work-1, small-work-2 and small-work-3; each has slots: [9] and placeholder: true. These are unassigned structural placeholders, not invented projects. Old #item=<removed-id> links have compatibility aliases so they do not break.
+Added exactly three generic small-work records: small-work-1, small-work-2, small-work-3. All have slots: [9], placeholder: true and parent: null. Legacy item hashes map to these generic slots for compatibility. Both featured case-study choices are still TODOs.
 
-The two featured case-study choices are still TODOs.
+## New fields and ordering
 
-## Parent and related fields
-
-Every placeholder has related: []; the supplied talk also has related: []. The three small works have parent: null. No unsupported connections were invented. Detail views without a valid sideways destination show a visible related-item TODO instead of a made-up relationship. To associate real work later:
+Every current item has related: []. Parent is optional on small works and currently unassigned. Relationships are not invented just to populate the interface.
 
 ```js
-// In the existing item record, after confirming the relationship:
-parent: 'leadership-story', // small works only
-related: ['essay-note']    // optional on any type; reverse link is computed
+home: { order: 10, size: 'feature' } // case study only
+home: { order: 30, size: 'tile' }    // mixed-grid item
+related: []                         // add confirmed item IDs once
+parent: null                        // set only when a small work comes from a case
 ```
 
-“More from…” and case section 5 child rows are implemented but intentionally absent until a parent is assigned. They were tested with temporary fixtures, including the four-child home limit and no duplicate cards. Also in already shows Practice destinations derived from current tags. Empty Practice tier anchors resolve to the page's empty state rather than invented content.
+No home field means an item stays off Home. The current provisional ordering preserves the existing placeholder sequence; edit home.order to curate it.
+
+| Item | Home order | Size |
+|---|---:|---|
+| leadership-story | 10 | feature |
+| builder-story | 20 | feature |
+| small-work-1 | 30 | tile |
+| small-work-2 | 40 | tile |
+| small-work-3 | 50 | tile |
+| live-side-project | 60 | tile |
+| experiment | 70 | tile |
+| small-exploration | 80 | tile |
+| speculative-roadmaps | 90 | tile |
+| essay-note | 100 | tile |
+
+**Content still needed:** each flagship needs 2–4 of its own small works. No parent associations were fabricated. The More from rows and deduplication are implemented and fixture-tested but remain absent until those real children are assigned. This is also a build warning.
+
+## Destinations and compatibility
+
+- /work/ → Home #work. Old #item and #small-works links are preserved.
+- /writing/ → /lab/#writing; old individual article hashes expand that Lab item.
+- Home #writing and #experiments → the corresponding Lab sections.
+- case-preview/?project=product|platform → the two case pages.
+- #item=<id> opens an overlay on the current page; old removed IDs have aliases.
+- Lab destinations encode the selected item as ?item=<id>#<section>. The relevant item expands, and jump links clear the item parameter so navigation is not trapped.
+- CV stays at /foliostaging/cv/raagul-manoharan-cv.pdf.
 
 ## Screenshots
 
-All screenshots are full-page, at the requested viewport width (900 px viewport height). Files are in /workspace/shared/folio-ia-review/.
+Full-page captures, each taken at a 900 px viewport height. Files: /workspace/shared/folio-final-ia/.
 
-| Page | Desktop 1280 | Mobile 375 |
+| Page | 1280 px | 375 px |
 |---|---|---|
 | Home | home-1280.png | home-375.png |
-| Work | work-1280.png | work-375.png |
 | Practice | practice-1280.png | practice-375.png |
+| Lab | lab-1280.png | lab-375.png |
+| Case study | case-study-1280.png | case-study-375.png |
 
-## Updated TODOs, grouped by page
+## Updated TODOs by page
 
-Repeated TODOs remain listed on each page where they appear. Overlay details and data-only gaps follow.
+Repeated gaps are listed on each page where they appear. Overlay and data-only fields follow.
 
 ### /
 
@@ -93,23 +114,23 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: builder-story: visual and alt text]]
 - [[TODO: essay-note: one-line argument]]
 - [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: visual and alt text]]
 - [[TODO: essay-note: year]]
 - [[TODO: experiment: ISO date]]
 - [[TODO: experiment: confirm status]]
-- [[TODO: experiment: tools used]]
+- [[TODO: experiment: visual and alt text]]
 - [[TODO: experiment: what was tested]]
-- [[TODO: experiment: year]]
 - [[TODO: leadership-story: confirmed headline result]]
 - [[TODO: leadership-story: role and ownership]]
 - [[TODO: leadership-story: visual and alt text]]
 - [[TODO: live-side-project: name and what it does]]
 - [[TODO: live-side-project: tools used]]
+- [[TODO: live-side-project: visual and alt text]]
 - [[TODO: live-side-project: year]]
 - [[TODO: small-exploration: ISO date]]
 - [[TODO: small-exploration: confirm status]]
-- [[TODO: small-exploration: tools used]]
+- [[TODO: small-exploration: visual and alt text]]
 - [[TODO: small-exploration: what was tested]]
-- [[TODO: small-exploration: year]]
 - [[TODO: small-work-1: organisation]]
 - [[TODO: small-work-1: visual and alt text]]
 - [[TODO: small-work-1: year]]
@@ -119,31 +140,7 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: small-work-3: organisation]]
 - [[TODO: small-work-3: visual and alt text]]
 - [[TODO: small-work-3: year]]
-- [[TODO: verify live status]]
-
-### /work/
-
-- [[TODO: Add small work 1]]
-- [[TODO: Add small work 2]]
-- [[TODO: Add small work 3]]
-- [[TODO: Choose Command Center or Referral Management for the leadership story]]
-- [[TODO: Confirm Substrate or another project for the builder story]]
-- [[TODO: Footer: confirm the latest experiment title and date]]
-- [[TODO: builder-story: confirmed headline result]]
-- [[TODO: builder-story: role and ownership]]
-- [[TODO: builder-story: visual and alt text]]
-- [[TODO: leadership-story: confirmed headline result]]
-- [[TODO: leadership-story: role and ownership]]
-- [[TODO: leadership-story: visual and alt text]]
-- [[TODO: small-work-1: organisation]]
-- [[TODO: small-work-1: visual and alt text]]
-- [[TODO: small-work-1: year]]
-- [[TODO: small-work-2: organisation]]
-- [[TODO: small-work-2: visual and alt text]]
-- [[TODO: small-work-2: year]]
-- [[TODO: small-work-3: organisation]]
-- [[TODO: small-work-3: visual and alt text]]
-- [[TODO: small-work-3: year]]
+- [[TODO: speculative-roadmaps: talk cover and alt text]]
 
 ### /practice/
 
@@ -172,11 +169,17 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: small-work-2: year]]
 - [[TODO: small-work-3: organisation]]
 - [[TODO: small-work-3: year]]
-- [[TODO: tag real items with slots to fill Practice]]
+- [[TODO: tag real items with slots]]
 
 ### /lab/
 
 - [[TODO: Footer: confirm the latest experiment title and date]]
+- [[TODO: confirm reading or viewing time]]
+- [[TODO: essay-note: add a related item]]
+- [[TODO: essay-note: one-line argument]]
+- [[TODO: essay-note: publication venue]]
+- [[TODO: essay-note: published URL]]
+- [[TODO: essay-note: year]]
 - [[TODO: experiment: ISO date]]
 - [[TODO: experiment: confirm status]]
 - [[TODO: experiment: one honest learning]]
@@ -186,6 +189,7 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: live-side-project: name and what it does]]
 - [[TODO: live-side-project: tools used]]
 - [[TODO: live-side-project: verify a finished project and its live URL]]
+- [[TODO: live-side-project: visual and alt text]]
 - [[TODO: live-side-project: year]]
 - [[TODO: small-exploration: ISO date]]
 - [[TODO: small-exploration: confirm status]]
@@ -193,17 +197,6 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: small-exploration: tools used]]
 - [[TODO: small-exploration: what was tested]]
 - [[TODO: small-exploration: year]]
-- [[TODO: verify live status]]
-
-### /writing/
-
-- [[TODO: Footer: confirm the latest experiment title and date]]
-- [[TODO: confirm reading or viewing time]]
-- [[TODO: essay-note: add a related item]]
-- [[TODO: essay-note: one-line argument]]
-- [[TODO: essay-note: publication venue]]
-- [[TODO: essay-note: published URL]]
-- [[TODO: essay-note: year]]
 - [[TODO: speculative-roadmaps: add a related item]]
 
 ### /about/
@@ -258,15 +251,23 @@ Repeated TODOs remain listed on each page where they appear. Overlay details and
 - [[TODO: builder-story: visual and alt text]]
 - [[TODO: builder-story: year]]
 
+### /work/
+
+No TODOs; compatibility redirect.
+
+### /writing/
+
+No TODOs; compatibility redirect.
+
 ### /case-preview/
 
-No TODOs; legacy redirect.
+No TODOs; compatibility redirect.
 
 ### /collection/
 
-No TODOs; legacy redirect.
+No TODOs; compatibility redirect.
 
-### Overlay detail fields
+### Overlay details
 
 **small-work-1**
 
@@ -329,7 +330,7 @@ No TODOs; legacy redirect.
 - [[TODO: small-exploration: visual and alt text]]
 - [[TODO: small-exploration: what was tested]]
 
-### Complete authoritative data checklist
+### Complete data checklist
 
 - [[TODO: About: a permissioned quote from someone I have led or worked with]]
 - [[TODO: About: how I work with AI agents]]
@@ -426,15 +427,13 @@ No TODOs; legacy redirect.
 - [[TODO: small-work-3: year]]
 - [[TODO: speculative-roadmaps: talk cover and alt text]]
 
-## Verification
+## Validation
 
-- Build and content checks passed. The existing large Three.js chunk advisory remains.
-- Parent grouping, four-child limit, bidirectional related links, max four Also in links, NDA hiding, slot validation, missing-related warnings, group-scoped pagination, singleton navigation, four-item expansion/collapse, filtered groups and hidden-item deep links tested with fixtures.
-- Browser checks at 1280, 800 and 375 px: layout columns, no page overflow, nav breakpoint/current state, canonical targets, overlays, history/focus/scroll return, Lab filters and expanded deep links.
-- All six requested screenshots captured and reviewed.
-- Purpose copy was added only as newly requested in fixes 9–11; existing project and hero copy is retained.
-- Hero markup compared byte-for-byte with f8d2eea source snapshot; unchanged. Protected shared source, hero template, type/colour styles and footer gradient template hashes remain unchanged.
-- Staging deployment changes are limited to portfolio-next/ and new hashed assets.
+- Content/render checks cover curated ordering, child deduplication, local overlays, missing related IDs, parent links, max four Also in links, NDA, case navigation and count warnings.
+- Browser checks cover 1280, 800, 375 px and the exact 768 px nav breakpoint; no horizontal overflow or runtime errors.
+- Redirects, legacy hashes, grouped pagination, focus/scroll return, Lab item expansion and filter isolation are verified.
+- Parent groups and larger collections use temporary test fixtures, never portfolio content.
+- Build passes; the existing large Three.js chunk advisory remains.
 
 ## Run / build
 
@@ -444,7 +443,7 @@ From /workspace/Folio:
 node portfolio-next/scripts/check.mjs
 node portfolio-next/scripts/report.mjs
 npx vite --config portfolio-next/vite.config.js --host 0.0.0.0
-npx vite build --config portfolio-next/vite.config.js --outDir /tmp/folio-ia-build --emptyOutDir
+npx vite build --config portfolio-next/vite.config.js --outDir /tmp/folio-ia-final-build --emptyOutDir
 ```
 
-Edit only content/items.js for content. Restart Vite after data/template changes. Deploy only this isolated build to raagulmanoharan/foliostaging, preserving existing shared hashed assets. Never build or deploy the main portfolio.
+Edit content/items.js, then regenerate. Deploy only this isolated build to the foliostaging repository, preserving existing shared hashed assets. Do not build or publish the main portfolio.
